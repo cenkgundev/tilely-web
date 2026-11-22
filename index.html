@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tilely — 1,001 Interactive 3D Magnetic Tile Builds for iOS &amp; iPadOS</title>
+  <meta name="description" content="Turn the magnetic tiles already in your playroom into 1,001 physics-verified 3D step-by-step building guides. Match the 24 shapes in your box, preview life-size in 1:1 AR, 100% offline with zero ads." />
+  <meta property="og:title" content="Tilely — 1,001 Interactive 3D Magnetic Tile Builds" />
+  <meta property="og:description" content="Match the magnetic tiles you already own to 1,001 step-by-step 3D builds with 1:1 AR tabletop preview. Zero ads, 100% offline, Apple Family Sharing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/brand/header_1920x1080.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="assets/brand/icon-512.jpg" />
+  <link rel="apple-touch-icon" href="assets/brand/AppIcon_Default_1024.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-warm: #F3EDE3;
+      --surface: #FFFFFF;
+      --ink: #171923;
+      --ink-muted: #55596B;
+      --line: rgba(23, 25, 35, 0.09);
+      --ruby: #DC4358;
+      --amber: #E89A2A;
+      --cobalt: #256BE0;
+      --emerald: #179667;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 18px 50px rgba(23, 25, 35, 0.07);
+      --shadow-phone: 0 28px 70px rgba(23, 25, 35, 0.16), 0 4px 14px rgba(23, 25, 35, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1160px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(23, 25, 35, 0.12);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: 600 0.78rem/1 'Plus Jakarta Sans', sans-serif;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(23, 25, 35, 0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(23, 25, 35, 0.18);
+    }
+    .btn-primary:hover { background: #262A3A; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: rgba(23, 25, 35, 0.24); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+    .tile-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .tile-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .hero h1 .accent {
+      color: var(--cobalt);
+    }
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 0 30px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      max-width: 540px;
+    }
+    .trust-item strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .trust-item span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Phone Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .tile-halo {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 44px;
+      transform: rotate(-8deg);
+      background:
+        linear-gradient(135deg, rgba(37, 107, 224, 0.14), rgba(23, 150, 103, 0.12) 55%, rgba(232, 154, 42, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      z-index: 0;
+    }
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: min(312px, 84vw);
+      background: #14161F;
+      padding: 11px;
+      border-radius: 44px;
+      box-shadow: var(--shadow-phone);
+    }
+    .phone-frame img {
+      width: 100%;
+      border-radius: 34px;
+      aspect-ratio: 1320 / 2868;
+      object-fit: cover;
+      background: #fff;
+    }
+    .float-badge {
+      position: absolute;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 15px;
+      box-shadow: 0 14px 32px rgba(23, 25, 35, 0.1);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .float-badge.top { top: 28px; left: -12px; }
+    .float-badge.bottom { bottom: 34px; right: -12px; }
+    .badge-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex: none;
+    }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 46px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+      margin: 0;
+    }
+
+    /* How It Works 3-Step */
+    .steps-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .step-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+    .step-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Screenshot Gallery */
+    .gallery-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .gallery-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gallery-tab {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .gallery-tab:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .gallery-tab.active {
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .gallery-tab strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .gallery-tab span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .gallery-stage {
+      display: flex;
+      justify-content: center;
+      background: var(--bg-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+    }
+
+    /* Bento Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .bento-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .pill-cobalt { background: rgba(37, 107, 224, 0.1); color: var(--cobalt); }
+    .pill-emerald { background: rgba(23, 150, 103, 0.11); color: var(--emerald); }
+    .pill-ruby { background: rgba(220, 67, 88, 0.1); color: var(--ruby); }
+    .pill-amber { background: rgba(232, 154, 42, 0.14); color: #A66509; }
+    .bento-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+    .bento-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Pricing */
+    .pricing-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--cobalt);
+      box-shadow: 0 22px 54px rgba(37, 107, 224, 0.14);
+      position: relative;
+    }
+    .price-badge {
+      display: inline-block;
+      background: var(--cobalt);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .price-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 12px 0 6px;
+    }
+    .price-sub {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+    .price-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    details.faq-item summary {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.06rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 12px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Final CTA + Footer */
+    .cta-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 34px;
+      padding: 56px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .cta-box h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 26px;
+      font-size: 1.02rem;
+    }
+    .cta-box .btn-primary {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .cta-box .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .cta-art {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    footer {
+      padding: 46px 0 56px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .gallery-wrap, .cta-box { grid-template-columns: 1fr; }
+      .steps-grid, .pricing-grid, .faq-list { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-4 { grid-column: span 12; }
+      .nav-links { display: none; }
+      .float-badge.top { left: 4px; }
+      .float-badge.bottom { right: 4px; }
+      .cta-box { padding: 36px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/brand/icon-512.jpg" alt="Tilely App Icon" />
+        <span>Tilely</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how" data-i18n="nav_how">How It Works</a>
+        <a href="#screens" data-i18n="nav_screens">Inside the App</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="press.html" data-i18n="nav_press">Media Kit</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+        </div>
+        <a class="btn btn-primary" href="#download" data-i18n="nav_cta">Get Tilely</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="tile-dots" aria-hidden="true">
+              <span style="background:var(--ruby)"></span>
+              <span style="background:var(--amber)"></span>
+              <span style="background:var(--emerald)"></span>
+              <span style="background:var(--cobalt)"></span>
+            </span>
+            <span data-i18n="hero_eyebrow">iPhone &amp; iPad · 100% Offline · Zero Ads</span>
+          </div>
+          <h1 data-i18n-html="hero_title">Turn your magnetic tiles into <span class="accent">1,001 3D builds.</span></h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Match the exact pieces sitting in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.
+          </p>
+          <div class="hero-cta" id="download">
+            <a class="btn btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Download on the App Store</a>
+            <a class="btn btn-secondary" href="press.html" data-i18n="hero_cta_secondary">Press &amp; Creator Kit</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>1,001</strong>
+              <span data-i18n="stat_models">Physics-verified 3D builds</span>
+            </div>
+            <div class="trust-item">
+              <strong>24</strong>
+              <span data-i18n="stat_shapes">Real tile shapes matched</span>
+            </div>
+            <div class="trust-item">
+              <strong>1:1 AR</strong>
+              <span data-i18n="stat_ar">True-scale tabletop preview</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="tile-halo" aria-hidden="true"></div>
+          <div class="float-badge top">
+            <span class="badge-swatch" style="background:var(--emerald)"></span>
+            <span data-i18n="badge_physics">Physics-verified steps</span>
+          </div>
+          <div class="phone-frame">
+            <img id="hero-shot" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely 3D Magnetic Tile Studio on iPhone" />
+          </div>
+          <div class="float-badge bottom">
+            <span class="badge-swatch" style="background:var(--amber)"></span>
+            <span data-i18n="badge_family">Apple Family Sharing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-band" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="how_tag">How It Works</span>
+          <h2 data-i18n="how_title">From a pile of tiles to hands-on STEM play in 60 seconds.</h2>
+          <p data-i18n="how_sub">No more guessing what fits your box or squinting at flat photos that collapse halfway through.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num" style="background:var(--ruby)">1</div>
+            <h3 data-i18n="step1_title">Tell Tilely what is in your box</h3>
+            <p data-i18n="step1_desc">Pick a starter set preset or tap across 24 standard 7.5 cm tile shapes. Smart substitution even knows when 4 small squares can replace 1 large square.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num" style="background:var(--cobalt)">2</div>
+            <h3 data-i18n="step2_title">Filter by “Build Now” &amp; orbit in 3D</h3>
+            <p data-i18n="step2_desc">Browse only models your family can actually finish today. Rotate 360°, pinch to zoom, and step through every piece with magnetic snap cues.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num" style="background:var(--emerald)">3</div>
+            <h3 data-i18n="step3_title">Preview 1:1 in AR &amp; save memories</h3>
+            <p data-i18n="step3_desc">Drop any castle, ball run, or car ramp life-size onto your floor before placing the first tile, then photograph finished builds in your private Build Journal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="screens_tag">Inside Tilely</span>
+          <h2 data-i18n="screens_title">Designed for parents and kids ages 3–8 to build side by side.</h2>
+        </div>
+        <div class="gallery-wrap">
+          <div class="gallery-tabs" id="gallery-tabs">
+            <button class="gallery-tab active" data-shot="01_studio_3d.jpg">
+              <strong data-i18n="tab1_t">Interactive 3D Studio</strong>
+              <span data-i18n="tab1_d">Orbit 360° in 120Hz RealityKit with crisp ghost-layer cues.</span>
+            </button>
+            <button class="gallery-tab" data-shot="02_discover_match.jpg">
+              <strong data-i18n="tab2_t">Real-Time “Build Now” Match</strong>
+              <span data-i18n="tab2_d">Instantly see which of 1,001 builds match the tiles you already own.</span>
+            </button>
+            <button class="gallery-tab" data-shot="03_inventory_box.jpg">
+              <strong data-i18n="tab3_t">24-Shape Box Workbench</strong>
+              <span data-i18n="tab3_d">Squares, triangles, arches, car bases, ramps &amp; ball-run tubes.</span>
+            </button>
+            <button class="gallery-tab" data-shot="04_castle_studio.jpg">
+              <strong data-i18n="tab4_t">Castles, Ball Runs, Dinos &amp; Ramps</strong>
+              <span data-i18n="tab4_d">14 curated categories sorted by age and difficulty.</span>
+            </button>
+            <button class="gallery-tab" data-shot="05_parent_stem_ar.jpg">
+              <strong data-i18n="tab5_t">1:1 Tabletop AR &amp; Parent STEM Prompts</strong>
+              <span data-i18n="tab5_d">Check true footprint on your table and spark curiosity about gravity &amp; balance.</span>
+            </button>
+            <button class="gallery-tab" data-shot="06_train_family.jpg">
+              <strong data-i18n="tab6_t">Daily Challenge &amp; Private Build Journal</strong>
+              <span data-i18n="tab6_d">A fresh idea every day plus an on-device album of your child’s creations.</span>
+            </button>
+          </div>
+          <div class="gallery-stage">
+            <div class="phone-frame">
+              <img id="gallery-shot" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely App Screenshot" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="feat_tag">Why Families Switch to Tilely</span>
+          <h2 data-i18n="feat_title">Built with real physics, native Apple craft, and zero dark patterns.</h2>
+        </div>
+        <div class="bento">
+          <article class="bento-card span-7">
+            <span class="bento-pill pill-cobalt" data-i18n="b1_pill">Static Equilibrium Verified</span>
+            <h3 data-i18n="b1_title">Every single step of all 1,001 models actually stands in real life.</h3>
+            <p data-i18n="b1_desc">Before shipping, every intermediate step of every model passes our Swift magnetic-physics validator for floor contact, magnet pull strength, anti-tipping torque, and zero overlapping planes.</p>
+          </article>
+          <article class="bento-card span-5">
+            <span class="bento-pill pill-emerald" data-i18n="b2_pill">100% Privacy-First</span>
+            <h3 data-i18n="b2_title">Zero ads. Zero IDFA. Zero accounts.</h3>
+            <p data-i18n="b2_desc">No sign-up walls, no third-party ad networks, and 100% offline play on iPhone and iPad. Safe for families from the very first tap.</p>
+          </article>
+          <article class="bento-card span-4">
+            <span class="bento-pill pill-amber" data-i18n="b3_pill">Smart Swaps</span>
+            <h3 data-i18n="b3_title">Missing a large square?</h3>
+            <p data-i18n="b3_desc">Tilely automatically suggests real-world substitutions (like 4 small squares → 1 large square) so playtime never stalls.</p>
+          </article>
+          <article class="bento-card span-4">
+            <span class="bento-pill pill-ruby" data-i18n="b4_pill">Classic &amp; Pastel Palettes</span>
+            <h3 data-i18n="b4_title">Matches your real tiles</h3>
+            <p data-i18n="b4_desc">Switch between vibrant jewel and soft pastel acrylic palettes to mirror the exact sets on your playroom rug.</p>
+          </article>
+          <article class="bento-card span-4">
+            <span class="bento-pill pill-cobalt" data-i18n="b5_pill">Universal Standard</span>
+            <h3 data-i18n="b5_title">Works with all 7.5 cm sets</h3>
+            <p data-i18n="b5_desc">Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across brands—classic, pastel, car bases, and ball-run tubes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-band" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="price_tag">Simple, Fair Family Pricing</span>
+          <h2 data-i18n="price_title">Start free. Upgrade only when your family wants all 1,001 builds.</h2>
+          <p data-i18n="price_sub">Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads—no predatory weekly paywalls.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3 data-i18n="p_free_name">Starter Studio</h3>
+              <div class="price-value" data-i18n="p_free_val">Free</div>
+              <div class="price-sub" data-i18n="p_free_sub">Try real builds before paying a cent</div>
+              <ul class="price-list">
+                <li data-i18n="p_free_1">Curated starter 3D builds unlocked</li>
+                <li data-i18n="p_free_2">Full 24-shape “My Box” matching across all 1,001 builds</li>
+                <li data-i18n="p_free_3">3D preview &amp; piece list on every build</li>
+                <li data-i18n="p_free_4">Private Build Journal &amp; zero ads</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#download" data-i18n="p_cta_free">Download Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-badge" data-i18n="p_best">7-Day Free Trial · Save 58%</span>
+              <h3 data-i18n="p_ann_name">Tilely Pro Annual</h3>
+              <div class="price-value" data-i18n="p_ann_val">$29.99<span style="font-size:1rem;font-weight:600;color:var(--ink-muted)">/yr</span></div>
+              <div class="price-sub" data-i18n="p_ann_sub">Just $2.50/month · Apple Family Sharing included</div>
+              <ul class="price-list">
+                <li data-i18n="p_pro_1">All 1,001+ physics-verified 3D step-by-step guides</li>
+                <li data-i18n="p_pro_2">Unlimited 1:1 AR tabletop previews</li>
+                <li data-i18n="p_pro_3">Smart piece substitution &amp; Daily Build Challenge</li>
+                <li data-i18n="p_pro_4">100% offline + Family Sharing on iPhone &amp; iPad</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#download" data-i18n="p_cta_trial">Start 7-Day Free Trial</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3 data-i18n="p_lt_name">Tilely Pro Lifetime</h3>
+              <div class="price-value" data-i18n="p_lt_val">$59.99</div>
+              <div class="price-sub" data-i18n="p_lt_sub">One-time purchase · Never subscribe again</div>
+              <ul class="price-list">
+                <li data-i18n="p_lt_1">Everything in Tilely Pro, forever</li>
+                <li data-i18n="p_lt_2">All future 3D playsets included</li>
+                <li data-i18n="p_lt_3">Apple Family Sharing across all family devices</li>
+                <li data-i18n="p_lt_4">Flexible Monthly option also available ($5.99/mo)</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#download" data-i18n="p_cta_lt">Unlock Forever</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2 data-i18n="faq_title">Questions parents ask most</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">Which magnetic tile sets work with Tilely?</summary>
+            <p data-i18n="a1">Tilely is designed around standard 7.5 cm (3-inch) magnetic building tiles, including classic squares, equilateral/isosceles/right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Does Tilely work offline without Wi-Fi?</summary>
+            <p data-i18n="a2">Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad—ideal for living rooms, travel, and screen-smart play.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Can we share Tilely Pro across iPhone and iPad?</summary>
+            <p data-i18n="a3">Yes! Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites seamlessly via iCloud.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Is Tilely safe for young kids? Are there ads?</summary>
+            <p data-i18n="a4">Tilely has zero ads, zero third-party tracking SDKs, zero accounts, and includes a lightweight Parental Gate before purchases and external links.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 data-i18n="cta_title">Ready to unlock 1,001 new ideas from the tiles you already own?</h2>
+            <p data-i18n="cta_sub">Download Tilely on iPhone or iPad, set up your box in seconds, and build something extraordinary together today.</p>
+            <div class="hero-cta" style="margin-bottom:0">
+              <a class="btn btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Download on the App Store</a>
+              <a class="btn btn-secondary" href="press.html" data-i18n="hero_cta_secondary">Press &amp; Creator Kit</a>
+            </div>
+          </div>
+          <div class="cta-art">
+            <img src="assets/brand/header_1920x1080.png" alt="Tilely 3D Magnetic Tile Studio Preview" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Tilely · <span data-i18n="footer_note">Independent 3D magnetic tile building companion for iOS &amp; iPadOS.</span></div>
+      <div class="footer-links">
+        <a href="press.html" data-i18n="nav_press">Media Kit</a>
+        <a id="link-privacy" href="https://cenkgundev.github.io/tilely-privacy/" target="_blank" rel="noopener" data-i18n="f_privacy">Privacy Policy</a>
+        <a id="link-terms" href="https://cenkgundev.github.io/tilely-privacy/terms.html" target="_blank" rel="noopener" data-i18n="f_terms">Terms of Use</a>
+        <a href="https://cenkgundev.github.io/tilely-privacy/support.html" target="_blank" rel="noopener" data-i18n="f_support">Support</a>
+        <a href="mailto:support@melyro.app">support@melyro.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        localeDir: "en-US",
+        privacy: "https://cenkgundev.github.io/tilely-privacy/",
+        terms: "https://cenkgundev.github.io/tilely-privacy/terms.html",
+        nav_how: "How It Works", nav_screens: "Inside the App", nav_features: "Features", nav_pricing: "Pricing", nav_press: "Media Kit", nav_cta: "Get Tilely",
+        hero_eyebrow: "iPhone & iPad · 100% Offline · Zero Ads",
+        hero_title: 'Turn your magnetic tiles into <span class="accent">1,001 3D builds.</span>',
+        hero_lead: "Match the exact pieces sitting in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.",
+        hero_cta_primary: "Download on the App Store", hero_cta_secondary: "Press & Creator Kit",
+        stat_models: "Physics-verified 3D builds", stat_shapes: "Real tile shapes matched", stat_ar: "True-scale tabletop preview",
+        badge_physics: "Physics-verified steps", badge_family: "Apple Family Sharing",
+        how_tag: "How It Works", how_title: "From a pile of tiles to hands-on STEM play in 60 seconds.",
+        how_sub: "No more guessing what fits your box or squinting at flat photos that collapse halfway through.",
+        step1_title: "Tell Tilely what is in your box", step1_desc: "Pick a starter set preset or tap across 24 standard 7.5 cm tile shapes. Smart substitution even knows when 4 small squares can replace 1 large square.",
+        step2_title: "Filter by “Build Now” & orbit in 3D", step2_desc: "Browse only models your family can actually finish today. Rotate 360°, pinch to zoom, and step through every piece with magnetic snap cues.",
+        step3_title: "Preview 1:1 in AR & save memories", step3_desc: "Drop any castle, ball run, or car ramp life-size onto your floor before placing the first tile, then photograph finished builds in your private Build Journal.",
+        screens_tag: "Inside Tilely", screens_title: "Designed for parents and kids ages 3–8 to build side by side.",
+        tab1_t: "Interactive 3D Studio", tab1_d: "Orbit 360° in 120Hz RealityKit with crisp ghost-layer cues.",
+        tab2_t: "Real-Time “Build Now” Match", tab2_d: "Instantly see which of 1,001 builds match the tiles you already own.",
+        tab3_t: "24-Shape Box Workbench", tab3_d: "Squares, triangles, arches, car bases, ramps & ball-run tubes.",
+        tab4_t: "Castles, Ball Runs, Dinos & Ramps", tab4_d: "14 curated categories sorted by age and difficulty.",
+        tab5_t: "1:1 Tabletop AR & Parent STEM Prompts", tab5_d: "Check true footprint on your table and spark curiosity about gravity & balance.",
+        tab6_t: "Daily Challenge & Private Build Journal", tab6_d: "A fresh idea every day plus an on-device album of your child’s creations.",
+        feat_tag: "Why Families Switch to Tilely", feat_title: "Built with real physics, native Apple craft, and zero dark patterns.",
+        b1_pill: "Static Equilibrium Verified", b1_title: "Every single step of all 1,001 models actually stands in real life.", b1_desc: "Before shipping, every intermediate step of every model passes our Swift magnetic-physics validator for floor contact, magnet pull strength, anti-tipping torque, and zero overlapping planes.",
+        b2_pill: "100% Privacy-First", b2_title: "Zero ads. Zero IDFA. Zero accounts.", b2_desc: "No sign-up walls, no third-party ad networks, and 100% offline play on iPhone and iPad. Safe for families from the very first tap.",
+        b3_pill: "Smart Swaps", b3_title: "Missing a large square?", b3_desc: "Tilely automatically suggests real-world substitutions (like 4 small squares → 1 large square) so playtime never stalls.",
+        b4_pill: "Classic & Pastel Palettes", b4_title: "Matches your real tiles", b4_desc: "Switch between vibrant jewel and soft pastel acrylic palettes to mirror the exact sets on your playroom rug.",
+        b5_pill: "Universal Standard", b5_title: "Works with all 7.5 cm sets", b5_desc: "Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across brands—classic, pastel, car bases, and ball-run tubes.",
+        price_tag: "Simple, Fair Family Pricing", price_title: "Start free. Upgrade only when your family wants all 1,001 builds.", price_sub: "Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads—no predatory weekly paywalls.",
+        p_free_name: "Starter Studio", p_free_val: "Free", p_free_sub: "Try real builds before paying a cent",
+        p_free_1: "Curated starter 3D builds unlocked", p_free_2: "Full 24-shape “My Box” matching across all 1,001 builds", p_free_3: "3D preview & piece list on every build", p_free_4: "Private Build Journal & zero ads", p_cta_free: "Download Free",
+        p_best: "7-Day Free Trial · Save 58%", p_ann_name: "Tilely Pro Annual", p_ann_val: "$29.99/yr", p_ann_sub: "Just $2.50/month · Apple Family Sharing included",
+        p_pro_1: "All 1,001+ physics-verified 3D step-by-step guides", p_pro_2: "Unlimited 1:1 AR tabletop previews", p_pro_3: "Smart piece substitution & Daily Build Challenge", p_pro_4: "100% offline + Family Sharing on iPhone & iPad", p_cta_trial: "Start 7-Day Free Trial",
+        p_lt_name: "Tilely Pro Lifetime", p_lt_val: "$59.99", p_lt_sub: "One-time purchase · Never subscribe again",
+        p_lt_1: "Everything in Tilely Pro, forever", p_lt_2: "All future 3D playsets included", p_lt_3: "Apple Family Sharing across all family devices", p_lt_4: "Flexible Monthly option also available ($5.99/mo)", p_cta_lt: "Unlock Forever",
+        faq_title: "Questions parents ask most",
+        q1: "Which magnetic tile sets work with Tilely?", a1: "Tilely is designed around standard 7.5 cm (3-inch) magnetic building tiles, including classic squares, equilateral/isosceles/right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.",
+        q2: "Does Tilely work offline without Wi-Fi?", a2: "Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad—ideal for living rooms, travel, and screen-smart play.",
+        q3: "Can we share Tilely Pro across iPhone and iPad?", a3: "Yes! Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites seamlessly via iCloud.",
+        q4: "Is Tilely safe for young kids? Are there ads?", a4: "Tilely has zero ads, zero third-party tracking SDKs, zero accounts, and includes a lightweight Parental Gate before purchases and external links.",
+        cta_title: "Ready to unlock 1,001 new ideas from the tiles you already own?", cta_sub: "Download Tilely on iPhone or iPad, set up your box in seconds, and build something extraordinary together today.",
+        footer_note: "Independent 3D magnetic tile building companion for iOS & iPadOS.", f_privacy: "Privacy Policy", f_terms: "Terms of Use", f_support: "Support"
+      },
+      tr: {
+        localeDir: "tr",
+        privacy: "https://cenkgundev.github.io/tilely-privacy/privacy-tr.html",
+        terms: "https://cenkgundev.github.io/tilely-privacy/terms-tr.html",
+        nav_how: "Nasıl Çalışır?", nav_screens: "Uygulama İçi", nav_features: "Özellikler", nav_pricing: "Fiyatlandırma", nav_press: "Medya Kiti", nav_cta: "Tilely'yi İndir",
+        hero_eyebrow: "iPhone & iPad · %100 Çevrimdışı · Sıfır Reklam",
+        hero_title: 'Evdeki manyetik blokları <span class="accent">1.001 3D modele</span> dönüştür.',
+        hero_lead: "Elindeki parçaları saniyeler içinde eşleştir, her adımı 120Hz 3D döndürerek incele ve başlamadan önce 1:1 AR ile masanda gerçek boyutta gör.",
+        hero_cta_primary: "App Store'dan İndir", hero_cta_secondary: "Basın & İçerik Kiti",
+        stat_models: "Fizik doğrulamalı 3D model", stat_shapes: "Gerçek blok şekli eşleşmesi", stat_ar: "Gerçek boyutlu AR önizleme",
+        badge_physics: "Fizik dengesi doğrulandı", badge_family: "Apple Aile Paylaşımı",
+        how_tag: "Nasıl Çalışır?", how_title: "Bir kutu manyetik bloktan 60 saniyede STEM oyununa.",
+        how_sub: "Artık elindeki parçalar yetecek mi diye düşünmek ya da yarıda yıkılan düz fotoğraflara bakmak yok.",
+        step1_title: "Kutundaki parçaları Tilely'ye tanıt", step1_desc: "Hazır başlangıç setini seç veya 24 standart 7,5 cm blok şeklinden adetlerini gir. Akıllı ikame, 4 küçük karenin 1 büyük kare yerine geçebileceğini bilir.",
+        step2_title: "“Hemen Yapabilirsin” ile filtrele, 3D döndür", step2_desc: "Sadece elindeki parçalarla tamamlayabileceğin modelleri gör. 360° döndür, yakınlaştır ve mıknatıs vurgularıyla adım adım ilerle.",
+        step3_title: "1:1 AR ile masanda gör & anıları sakla", step3_desc: "İlk bloğu koymadan önce kaleyi, bilye parkurunu veya rampayı masanda gerçek boyutta gör; bitince Yapım Günlüğünde fotoğrafla.",
+        screens_tag: "Uygulama İçi", screens_title: "3–8 yaş çocuklar ve ebeveynlerin birlikte üretmesi için tasarlandı.",
+        tab1_t: "İnteraktif 3D Stüdyo", tab1_d: "120Hz RealityKit ile 360° döndürme ve net hayalet katman vurguları.",
+        tab2_t: "Anlık “Hemen Yapabilirsin” Eşleşmesi", tab2_d: "1.001 modelden hangilerini evdeki parçalarınla yapabileceğini anında gör.",
+        tab3_t: "24 Şekilli “Kutum” Tezgâhı", tab3_d: "Kareler, üçgenler, kemerler, araba tabanları, rampalar ve top yolu boruları.",
+        tab4_t: "Kaleler, Top Yolları, Dinozorlar & Rampalar", tab4_d: "Yaşa ve zorluğa göre ayrılmış 14 özenli kategori.",
+        tab5_t: "1:1 Masaüstü AR & Ebeveyn STEM İpuçları", tab5_d: "Masada gerçek alanı gör; denge, geometri ve yerçekimi üzerine sohbet başlat.",
+        tab6_t: "Günlük Meydan Okuma & Yapım Günlüğü", tab6_d: "Her gün kutuna uygun yeni bir fikir ve aileye özel cihaz içi fotoğraf arşivi.",
+        feat_tag: "Ebeveynler Neden Tilely'yi Seçiyor?", feat_title: "Gerçek fizik doğrulaması, yerli Apple zarafeti ve sıfır karanlık desen.",
+        b1_pill: "Statik Denge Doğrulamalı", b1_title: "1.001 modelin her bir ara adımı gerçek hayatta ayakta durur.", b1_desc: "Tüm modellerin her adımı Swift manyetik fizik doğrulayıcısından geçer: zemin teması, mıknatıs çekim gücü, devrilme momenti ve sıfır çakışma.",
+        b2_pill: "%100 Gizlilik Odaklı", b2_title: "Sıfır reklam. Sıfır takip. Hesap gerekmez.", b2_desc: "Üyelik zorunluluğu, üçüncü taraf reklam SDK'sı veya takip yok. iPhone ve iPad'de tamamen çevrimdışı ve aileler için güvenli.",
+        b3_pill: "Akıllı Parça İkamesi", b3_title: "Büyük karen mi eksik?", b3_desc: "Tilely otomatik olarak gerçek hayattaki alternatifleri (ör. 4 küçük kare → 1 büyük kare) önerir, oyun hiç yarım kalmaz.",
+        b4_pill: "Klasik & Pastel Palet", b4_title: "Evdeki bloklarınla aynı renk", b4_desc: "Canlı mücevher ve yumuşak pastel akrilik paletler arasında tek dokunuşla geçiş yap.",
+        b5_pill: "Evrensel Standart", b5_title: "Tüm 7,5 cm setlerle uyumlu", b5_desc: "Standart 7,5 cm manyetik blok geometrisine göre tasarlandı; klasik, pastel, araba tabanı ve bilye parkuru setleriyle çalışır.",
+        price_tag: "Şeffaf ve Adil Aile Fiyatlaması", price_title: "Ücretsiz başla. Sadece tüm 1.001 modeli istediğinde Pro'ya geç.", price_sub: "Tüm Pro planlarda Apple Aile Paylaşımı dahildir; haftalık tuzak abonelikler yok.",
+        p_free_name: "Başlangıç Stüdyosu", p_free_val: "Ücretsiz", p_free_sub: "Ödeme yapmadan gerçek modelleri dene",
+        p_free_1: "Seçili 3D başlangıç modelleri açık", p_free_2: "1.001 modelin tamamında 24 şekilli “Kutum” eşleşmesi", p_free_3: "Her modelde 3D önizleme ve parça listesi", p_free_4: "Özel Yapım Günlüğü ve sıfır reklam", p_cta_free: "Ücretsiz İndir",
+        p_best: "7 Gün Ücretsiz Deneme · %56 Tasarruf", p_ann_name: "Tilely Pro Yıllık", p_ann_val: "₺799,99/yıl", p_ann_sub: "Aylık sadece ₺66,67 · Apple Aile Paylaşımı dahil",
+        p_pro_1: "1.001+ fizik doğrulamalı 3D adım adım rehber", p_pro_2: "Sınırsız 1:1 AR masaüstü önizleme", p_pro_3: "Akıllı parça ikamesi ve Günlük Meydan Okuma", p_pro_4: "%100 çevrimdışı + iPhone ve iPad Aile Paylaşımı", p_cta_trial: "7 Gün Ücretsiz Dene",
+        p_lt_name: "Tilely Pro Ömür Boyu", p_lt_val: "₺1.799,99", p_lt_sub: "Tek seferlik ödeme · Abonelik derdi yok",
+        p_lt_1: "Tilely Pro'daki her şey, sonsuza kadar", p_lt_2: "Gelecek tüm yeni 3D model paketleri dahil", p_lt_3: "Ailedeki tüm iPhone ve iPad'lerde paylaşım", p_lt_4: "Esnek Aylık seçenek de mevcut (₺149,99/ay)", p_cta_lt: "Ömür Boyu Aç",
+        faq_title: "Ebeveynlerin en çok sorduğu sorular",
+        q1: "Tilely hangi manyetik blok setleriyle uyumlu?", a1: "Tilely standart 7,5 cm (3 inç) manyetik yapı bloklarıyla uyumludur: kareler, eşkenar/ikizkenar/dik üçgenler, kemerler, pencereler, çitler, araba tabanları, rampalar ve top yolu boruları.",
+        q2: "İnternetsiz (çevrimdışı) çalışır mı?", a2: "Evet. Tüm 1.001 3D model, kutu envanterin ve Yapım Günlüğün doğrudan iPhone veya iPad'inde çalışır; ev içi oyunlar ve yolculuklar için idealdir.",
+        q3: "Tilely Pro'yu iPhone ve iPad arasında paylaşabilir miyiz?", a3: "Evet! Aylık, Yıllık ve Ömür Boyu tüm Tilely Pro planları Apple Aile Paylaşımını destekler ve favorilerini iCloud üzerinden eşitler.",
+        q4: "Küçük çocuklar için güvenli mi? Reklam var mı?", a4: "Tilely'de sıfır reklam, sıfır üçüncü taraf takip SDK'sı ve sıfır üyelik vardır. Satın alma ve dış bağlantılar ebeveyn kapısıyla korunur.",
+        cta_title: "Evdeki manyetik bloklardan 1.001 yeni oyun fikri çıkarmaya hazır mısın?", cta_sub: "Tilely'yi iPhone veya iPad'ine indir, kutunu saniyeler içinde seç ve bugün birlikte yepyeni bir şey inşa et.",
+        footer_note: "iOS & iPadOS için bağımsız 3D manyetik blok yapım rehberi.", f_privacy: "Gizlilik Politikası", f_terms: "Kullanım Koşulları", f_support: "Destek"
+      },
+      de: {
+        localeDir: "de-DE",
+        privacy: "https://cenkgundev.github.io/tilely-privacy/",
+        terms: "https://cenkgundev.github.io/tilely-privacy/terms.html",
+        nav_how: "So funktioniert's", nav_screens: "Einblicke", nav_features: "Funktionen", nav_pricing: "Preise", nav_press: "Pressekit", nav_cta: "Tilely laden",
+        hero_eyebrow: "iPhone & iPad · 100 % Offline · Keine Werbung",
+        hero_title: 'Mach aus Magnetbausteinen <span class="accent">1.001 3D-Modelle.</span>',
+        hero_lead: "Passend zu den Steinen in eurer Kiste: jeden Schritt in 120Hz-3D drehen und Bauwerke in echter 1:1-AR-Größe auf dem Tisch testen.",
+        hero_cta_primary: "Im App Store laden", hero_cta_secondary: "Presse- & Creator-Kit",
+        stat_models: "Physikgeprüfte 3D-Modelle", stat_shapes: "Echte Baustein-Formen", stat_ar: "1:1-AR-Tischvorschau",
+        badge_physics: "Statik-geprüfte Schritte", badge_family: "Apple Familienfreigabe",
+        how_tag: "So funktioniert's", how_title: "In 60 Sekunden von der Steine-Kiste zum echten MINT-Spiel.",
+        how_sub: "Kein Rätselraten mehr, ob die Teile reichen—und keine wackeligen Fotos ohne Anleitung.",
+        step1_title: "Steine-Box in Sekunden erfassen", step1_desc: "Starter-Vorlage wählen oder aus 24 Standard-Formen (7,5 cm) tippen. Intelligenter Teile-Tausch erkennt sogar, wenn 4 kleine Quadrate 1 großes ersetzen.",
+        step2_title: "„Sofort baubar“ filtern & in 3D drehen", step2_desc: "Sieh nur Modelle, die ihr heute wirklich fertigstellen könnt. 360° drehen, zoomen und Ebene für Ebene gemeinsam bauen.",
+        step3_title: "1:1-AR-Vorschau & Bautagebuch", step3_desc: "Projiziere Burgen, Kugelbahnen oder Autorampen vorab in Originalgröße auf den Boden und sammle Fotos im privaten Bautagebuch.",
+        screens_tag: "Einblicke in Tilely", screens_title: "Entwickelt für gemeinsames Bauen von Eltern und Kindern (3–8 Jahre).",
+        tab1_t: "Interaktives 3D-Studio", tab1_d: "360°-Drehung in 120Hz RealityKit mit klaren Bauschritt-Hinweisen.",
+        tab2_t: "Echtzeit-Filter „Sofort baubar“", tab2_d: "Sofort sehen, welche der 1.001 Modelle zu eurer Box passen.",
+        tab3_t: "24-Formen-Box-Verwaltung", tab3_d: "Quadrate, Dreiecke, Bögen, Fahrzeugbasen, Rampen & Kugelbahn-Röhren.",
+        tab4_t: "Burgen, Kugelbahnen, Dinos & Rampen", tab4_d: "14 liebevoll kuratierte Kategorien nach Alter und Schwierigkeit.",
+        tab5_t: "1:1-AR-Tischvorschau & MINT-Impulse", tab5_d: "Platzbedarf live prüfen und spielerisch über Statik & Schwerkraft sprechen.",
+        tab6_t: "Tages-Challenge & Bautagebuch", tab6_d: "Jeden Tag eine neue Bauidee plus privates Fotoalbum auf dem Gerät.",
+        feat_tag: "Warum Familien Tilely lieben", feat_title: "Echte Physikprüfung, native Apple-Qualität und null Werbetricks.",
+        b1_pill: "Statik-geprüft", b1_title: "Jeder Schritt aller 1.001 Modelle hält im echten Kinderzimmer.", b1_desc: "Jeder Zwischenschritt durchläuft unseren Swift-Magnetphysik-Validator für Bodenhaftung, Magnetkraft, Kippsicherheit und kollisionsfreie Ebenen.",
+        b2_pill: "100 % Datenschutz", b2_title: "Keine Werbung. Kein Tracking. Kein Konto.", b2_desc: "Kein Login-Zwang, keine Werbe-SDKs und 100 % offline nutzbar auf iPhone und iPad—sicher ab dem ersten Tippen.",
+        b3_pill: "Smarter Teile-Tausch", b3_title: "Ein großes Quadrat fehlt?", b3_desc: "Tilely schlägt automatisch praktische Alternativen vor (z. B. 4 kleine Quadrate → 1 großes), damit der Bauspaß weitergeht.",
+        b4_pill: "Klassik & Pastell", b4_title: "Passend zu euren Farben", b4_desc: "Wechsle zwischen kräftigen Juwelen- und sanften Pastellfarben—genau wie eure echten Magnetbausteine.",
+        b5_pill: "7,5-cm-Standard", b5_title: "Kompatibel mit allen Standard-Sets", b5_desc: "Entwickelt für alle gängigen 7,5-cm-Magnetbausteine und Magnetplatten inklusive Kugelbahn-Röhren und Rampen.",
+        price_tag: "Faire Familienpreise", price_title: "Kostenlos starten. Nur upgraden, wenn ihr alle 1.001 Modelle wollt.", price_sub: "Jeder Pro-Tarif enthält Apple Familienfreigabe für alle iPhones & iPads im Haushalt—keine teuren Wochenabos.",
+        p_free_name: "Starter-Studio", p_free_val: "Kostenlos", p_free_sub: "Echte 3D-Modelle ohne Risiko testen",
+        p_free_1: "Kuratierte Starter-3D-Modelle freigeschaltet", p_free_2: "Voller 24-Formen-Box-Abgleich für alle 1.001 Modelle", p_free_3: "3D-Vorschau & Teileliste für jedes Modell", p_free_4: "Privates Bautagebuch & null Werbung", p_cta_free: "Kostenlos laden",
+        p_best: "7 Tage gratis testen · 58 % sparen", p_ann_name: "Tilely Pro Jährlich", p_ann_val: "29,99 €/Jahr", p_ann_sub: "Nur 2,50 €/Monat · Inkl. Familienfreigabe",
+        p_pro_1: "Alle 1.001+ physikgeprüften 3D-Anleitungen", p_pro_2: "Unbegrenzte 1:1-AR-Tischvorschauen", p_pro_3: "Smarter Teile-Tausch & Tages-Challenge", p_pro_4: "100 % offline + Apple Familienfreigabe", p_cta_trial: "7 Tage kostenlos testen",
+        p_lt_name: "Tilely Pro Lebenslang", p_lt_val: "59,99 €", p_lt_sub: "Einmalzahlung · Nie wieder ein Abo",
+        p_lt_1: "Alles aus Tilely Pro, für immer", p_lt_2: "Alle zukünftigen 3D-Modellpakete inklusive", p_lt_3: "Apple Familienfreigabe auf allen Familiengeräten", p_lt_4: "Flexibles Monatsabo ebenfalls verfügbar (5,99 €/Mo.)", p_cta_lt: "Dauerhaft freischalten",
+        faq_title: "Häufige Fragen von Eltern",
+        q1: "Mit welchen Magnetbausteinen funktioniert Tilely?", a1: "Tilely ist auf alle gängigen 7,5-cm-Magnetbausteine abgestimmt—inklusive Quadraten, Dreiecken, Bögen, Fenstern, Fahrzeugbasen, Rampen und Kugelbahn-Röhren.",
+        q2: "Funktioniert Tilely auch offline ohne WLAN?", a2: "Ja. Alle 1.001 3D-Modelle, eure Steine-Box und das Bautagebuch funktionieren komplett offline auf iPhone und iPad.",
+        q3: "Können wir Tilely Pro auf iPhone und iPad teilen?", a3: "Ja! Alle Pro-Tarife (Monatlich, Jährlich und Lebenslang) unterstützen Apple Familienfreigabe und iCloud-Favoritensync.",
+        q4: "Ist Tilely sicher für Kinder? Gibt es Werbung?", a4: "Tilely enthält null Werbung, null Tracking-SDKs, keinen Kontozwang und schützt Käufe sowie externe Links mit einer Kindersicherung.",
+        cta_title: "Bereit für 1.001 neue Bauideen aus eurer Magnetbaustein-Kiste?", cta_sub: "Lade Tilely auf iPhone oder iPad, wähle eure Steine-Box in Sekunden und baut heute etwas Besonderes zusammen.",
+        footer_note: "Unabhängige 3D-Bauanleitungs-App für Magnetbausteine auf iOS & iPadOS.", f_privacy: "Datenschutz", f_terms: "Nutzungsbedingungen", f_support: "Support"
+      }
+    };
+
+    let currentLang = "en";
+    let currentShot = "01_studio_3d.jpg";
+
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      localStorage.setItem("tilely_lang", lang);
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      document.getElementById("hero-shot").src = `assets/screenshots/${dict.localeDir}/01_studio_3d.jpg`;
+      document.getElementById("gallery-shot").src = `assets/screenshots/${dict.localeDir}/${currentShot}`;
+      document.getElementById("link-privacy").href = dict.privacy;
+      document.getElementById("link-terms").href = dict.terms;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".gallery-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".gallery-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentShot = tab.dataset.shot;
+        document.getElementById("gallery-shot").src = `assets/screenshots/${I18N[currentLang].localeDir}/${currentShot}`;
+      });
+    });
+
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    const saved = localStorage.getItem("tilely_lang");
+    const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+    applyLang(urlLang || saved || (I18N[browser] ? browser : "en"));
+  </script>
+</body>
+</html>
