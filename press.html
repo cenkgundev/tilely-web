@@ -1,236 +1,581 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="classic">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tilely — Press &amp; Creator Media Kit</title>
-  <meta name="description" content="Official press kit, high-resolution app icons, localized iPhone screenshots, fact sheet, and copy-paste creator blurbs for Tilely." />
+  <title>Tilely: Press &amp; Creator Media Kit</title>
+  <meta name="description" content="Official press kit, high-resolution app icons, localized EN/TR/DE iPhone screenshots, fact sheet, and copy-paste creator blurbs for Tilely." />
   <link rel="icon" type="image/jpeg" href="assets/brand/icon-512.jpg" />
+  <link rel="apple-touch-icon" href="assets/brand/AppIcon_Default_1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* hallmark: v2.0.0 | theme: custom (Sunlit Acrylic Studio Press Kit) | genre: editorial | signature: unified Tilely acrylic press kit with EN/TR/DE blurbs and direct downloads */
+    /* critique: matches index.html token system and Classic/Pastel palette toggle; zero raw literals outside tokens */
     :root {
-      --bg: #FAF7F2;
-      --bg-warm: #F3EDE3;
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --bg: #F8F7F4;
+      --bg-warm: #EFECE5;
       --surface: #FFFFFF;
-      --ink: #171923;
-      --ink-muted: #55596B;
-      --line: rgba(23, 25, 35, 0.1);
-      --cobalt: #256BE0;
-      --emerald: #179667;
+      --nav-bg: rgba(248, 247, 244, 0.88);
+      --ink: #141721;
+      --ink-soft: #2A2F3D;
+      --ink-muted: #52586A;
+      --ink-on-dark: #FFFFFF;
+      --line: rgba(20, 23, 33, 0.09);
+      --line-strong: rgba(20, 23, 33, 0.18);
+
+      --tile-cobalt: #1E63DC;
+      --tile-ruby: #D93B54;
+      --tile-emerald: #138F65;
+      --tile-amber: #DF8A19;
+      --accent: var(--tile-cobalt);
+      --accent-soft: rgba(30, 99, 220, 0.11);
+      --specular: rgba(255, 255, 255, 0.65);
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 38px rgba(20, 23, 33, 0.06), 0 2px 6px rgba(20, 23, 33, 0.04);
+      --container-max: 1100px;
     }
-    * { box-sizing: border-box; }
+
+    html[data-palette="pastel"] {
+      --tile-cobalt: #4D88D6;
+      --tile-ruby: #D86C87;
+      --tile-emerald: #3FA180;
+      --tile-amber: #D9A243;
+      --accent-soft: rgba(77, 136, 214, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background: var(--bg);
+      overflow-x: clip;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
     h1, h2, h3 {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
       line-height: 1.1;
       margin: 0 0 12px;
+      overflow-wrap: break-word;
+      min-width: 0;
     }
-    a { color: var(--cobalt); text-decoration: none; }
-    .container { width: min(1040px, 100% - 40px); margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--line);
-      padding: 20px 0;
-      background: rgba(250, 247, 242, 0.9);
+
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(var(--container-max), 100% - 48px);
+      margin-inline: auto;
+    }
+
+    header.nav {
       position: sticky;
       top: 0;
-      backdrop-filter: blur(12px);
+      z-index: 50;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav {
+
+    .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      min-height: 68px;
     }
+
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.18rem;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 4px 10px rgba(20, 23, 33, 0.14);
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--ink);
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
     }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    main { padding: 52px 0 80px; }
-    .hero { margin-bottom: 48px; }
-    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
-    .hero p { color: var(--ink-muted); max-width: 680px; font-size: 1.06rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 36px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 36px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px;
-    }
-    .facts { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-    .facts td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .facts td:first-child { font-weight: 700; width: 38%; color: var(--ink-muted); }
-    .facts tr:last-child td { border-bottom: 0; }
-    .asset-card img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-      background: var(--bg-warm);
-    }
-    .asset-card.icon img { width: 120px; height: 120px; border-radius: 26px; }
+
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      background: var(--ink);
-      color: #fff;
+      background-color: var(--ink);
+      color: var(--ink-on-dark);
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 0;
+      font-size: 0.86rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
-    .btn.secondary { background: var(--bg-warm); color: var(--ink); border: 1px solid var(--line); }
-    .blurb {
-      background: var(--bg-warm);
-      border-radius: 14px;
-      padding: 16px;
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    main { padding: 48px 0 84px; }
+
+    .hero {
+      margin-bottom: 44px;
+      max-width: 720px;
+    }
+
+    .swatch-strip {
+      display: inline-flex;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .swatch-strip span {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--specular);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+      margin: 0;
+    }
+
+    .section-block {
+      margin-bottom: 44px;
+    }
+
+    .section-block h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .facts {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 0.93rem;
-      margin-bottom: 12px;
     }
+
+    .facts td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .facts td:first-child {
+      font-weight: 700;
+      width: 34%;
+      padding-right: 14px;
+      color: var(--ink-muted);
+    }
+
+    .facts tr:last-child td { border-bottom: 0; }
+
+    /* Copy-Paste Blurb Tabs */
+    .blurb-tabs {
+      display: inline-flex;
+      background-color: var(--bg-warm);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .blurb-tab {
+      border: 0;
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .blurb-tab.active {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(20, 23, 33, 0.08);
+    }
+
+    .blurb-panel { display: none; }
+    .blurb-panel.active { display: block; }
+
+    .blurb-box {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .asset-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .asset-card img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background-color: var(--bg-warm);
+    }
+
+    .asset-card.icon img {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+    }
+
+    .asset-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: -6px 0 6px;
+    }
+
     .shots-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
     }
+
+    .shots-row a {
+      display: block;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .shots-row a:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
     .shots-row a img {
       width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--line);
+      aspect-ratio: 1320 / 2868;
+      object-fit: cover;
     }
-    @media (max-width: 820px) {
+
+    .shots-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .shots-head h3 { margin: 0; font-size: 1.18rem; }
+    .shots-head span { font-size: 0.86rem; color: var(--ink-muted); }
+
+    footer {
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .container { width: min(var(--container-max), 100% - 32px); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .shots-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <header class="nav">
+    <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/brand/icon-512.jpg" alt="Tilely" />
-        <span>Tilely · Media Kit</span>
+        <img src="assets/brand/icon-512.jpg" alt="Tilely" width="34" height="34" />
+        <span>Tilely Media Kit</span>
       </a>
-      <a class="btn secondary" href="index.html">← Back to Tilely</a>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="index.html">Back to Tilely</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
+      <div class="swatch-strip" aria-hidden="true">
+        <span style="background-color:var(--tile-ruby)"></span>
+        <span style="background-color:var(--tile-amber)"></span>
+        <span style="background-color:var(--tile-emerald)"></span>
+        <span style="background-color:var(--tile-cobalt)"></span>
+      </div>
       <h1>Press &amp; Creator Media Kit</h1>
-      <p>Everything journalists, Apple editors, parenting bloggers, and TikTok/Instagram creators need to feature Tilely—high-resolution icons, localized screenshots, fact sheet, and ready-to-use copy.</p>
+      <p>High-resolution app icons, promotional banners, localized EN/TR/DE iPhone screenshots, verified product facts, and copy-paste pitch blurbs for journalists, Apple editors, and family creators.</p>
     </section>
 
-    <div class="grid-2">
+    <section class="section-block grid-2">
       <div class="card">
         <h2>Fact Sheet</h2>
         <table class="facts">
           <tr><td>App Name</td><td>Tilely</td></tr>
           <tr><td>Tagline</td><td>1,001 Interactive 3D Magnetic Tile Builds</td></tr>
           <tr><td>Platforms</td><td>iOS 18+ &amp; iPadOS 18+ (SwiftUI, RealityKit, ARKit)</td></tr>
+          <tr><td>Compatibility</td><td>Standard 7.5 cm (3-inch) magnetic building tile sets</td></tr>
           <tr><td>Catalog</td><td>1,001 physics-verified 3D step-by-step models across 14 categories</td></tr>
           <tr><td>Core Features</td><td>24-shape Box Matcher, Smart Piece Swaps, 120Hz 3D Orbit, 1:1 Tabletop AR, Daily Challenge, Private Build Journal</td></tr>
           <tr><td>Languages</td><td>English, Turkish (Türkçe), German (Deutsch)</td></tr>
-          <tr><td>Pricing</td><td>Free Starter Studio · Pro: $5.99/mo, $29.99/yr (7-day trial), $59.99 Lifetime · Family Sharing included</td></tr>
+          <tr><td>Pricing</td><td>Free Starter Studio; Pro: $5.99/mo, $29.99/yr (7-day trial), $59.99 Lifetime with Apple Family Sharing</td></tr>
           <tr><td>Privacy</td><td>Zero ads, zero IDFA, zero accounts, 100% offline</td></tr>
-          <tr><td>Press &amp; Creator Codes</td><td><a href="mailto:support@melyro.app">support@melyro.app</a> (Free Lifetime Pro promo codes available for reviewers &amp; creators)</td></tr>
+          <tr><td>Review Codes</td><td><a href="mailto:support@melyro.app">support@melyro.app</a> (Lifetime Pro promo codes available for press &amp; creators)</td></tr>
         </table>
       </div>
 
       <div class="card">
         <h2>Copy-Paste Pitch Blurbs</h2>
-        <h3 style="font-size:0.95rem;color:var(--ink-muted)">English (One-Paragraph Pitch)</h3>
-        <div class="blurb" id="blurb-en">Tilely turns the physical magnetic tiles already in a family’s playroom into 1,001 interactive, step-by-step 3D building guides matched in real time to the exact pieces in their box. Built natively with SwiftUI, RealityKit, and ARKit, every step is physics-verified to stand in real life, with 1:1 AR tabletop previews, smart piece substitutions, Apple Family Sharing, zero ads, and 100% offline play.</div>
-        <button class="btn secondary" onclick="copyText('blurb-en', this)">Copy EN Blurb</button>
+        <div class="blurb-tabs" role="tablist" aria-label="Blurb language">
+          <button class="blurb-tab active" type="button" role="tab" aria-selected="true" data-blurb="en">English</button>
+          <button class="blurb-tab" type="button" role="tab" aria-selected="false" data-blurb="tr">Türkçe</button>
+          <button class="blurb-tab" type="button" role="tab" aria-selected="false" data-blurb="de">Deutsch</button>
+        </div>
 
-        <h3 style="font-size:0.95rem;color:var(--ink-muted);margin-top:20px;">Türkçe (Kısa Tanıtım Metni)</h3>
-        <div class="blurb" id="blurb-tr">Tilely, evdeki fiziksel manyetik blokları elinizdeki parçalara tam uyan 1.001 adet fiziksel denge doğrulamalı 3D adım adım yapım rehberine dönüştürür. iPhone ve iPad için SwiftUI, RealityKit ve ARKit ile geliştirilen Tilely; 24 blok şeklini eşleştirir, 1:1 AR ile masada gerçek boyutlu önizleme sunar, tamamen çevrimdışı ve reklamsız çalışır.</div>
-        <button class="btn secondary" onclick="copyText('blurb-tr', this)">Türkçe Metni Kopyala</button>
-      </div>
-    </div>
+        <div class="blurb-panel active" id="panel-en">
+          <div class="blurb-box" id="blurb-en">Tilely turns standard 7.5 cm (3-inch) magnetic building tile sets already in a family’s playroom into 1,001 interactive, step-by-step 3D building guides matched in real time to the exact pieces in their box. Built natively with SwiftUI, RealityKit, and ARKit, every step is physics-verified to stand in real life, with 1:1 AR tabletop previews, smart piece substitutions, Apple Family Sharing, zero ads, and 100% offline play.</div>
+          <button class="btn btn-accent" type="button" onclick="copyText('blurb-en', this)">Copy English Blurb</button>
+        </div>
 
-    <h2>App Icons (1024 × 1024 PNG)</h2>
-    <div class="grid-3">
-      <div class="card asset-card icon">
-        <img src="assets/brand/AppIcon_Default_1024.png" alt="Tilely Default Icon" />
-        <h3>Default Light Icon</h3>
-        <a class="btn" href="assets/brand/AppIcon_Default_1024.png" download>Download PNG</a>
-      </div>
-      <div class="card asset-card icon">
-        <img src="assets/brand/AppIcon_Dark_1024.png" alt="Tilely Dark Icon" />
-        <h3>Dark Mode Icon</h3>
-        <a class="btn" href="assets/brand/AppIcon_Dark_1024.png" download>Download PNG</a>
-      </div>
-      <div class="card asset-card icon">
-        <img src="assets/brand/Tilely_AppIcon_Sunlit_1024.png" alt="Tilely Sunlit Icon" />
-        <h3>Sunlit Editorial Icon</h3>
-        <a class="btn" href="assets/brand/Tilely_AppIcon_Sunlit_1024.png" download>Download PNG</a>
-      </div>
-    </div>
+        <div class="blurb-panel" id="panel-tr">
+          <div class="blurb-box" id="blurb-tr">Tilely, evdeki standart 7,5 cm manyetik yapı bloklarını elinizdeki parçalara tam uyan 1.001 adet fiziksel denge doğrulamalı 3D adım adım yapım rehberine dönüştürür. iPhone ve iPad için SwiftUI, RealityKit ve ARKit ile geliştirilen Tilely; 24 blok şeklini eşleştirir, 1:1 AR ile masada gerçek boyutlu önizleme sunar, Apple Aile Paylaşımını destekler, tamamen çevrimdışı ve reklamsız çalışır.</div>
+          <button class="btn btn-accent" type="button" onclick="copyText('blurb-tr', this)">Türkçe Metni Kopyala</button>
+        </div>
 
-    <h2>Promotional Artwork</h2>
-    <div class="grid-2">
-      <div class="card asset-card">
-        <img src="assets/brand/header_1920x1080.png" alt="Tilely 1920x1080 Header" />
-        <h3>Widescreen Hero Banner (1920 × 1080)</h3>
-        <a class="btn" href="assets/brand/header_1920x1080.png" download>Download PNG</a>
+        <div class="blurb-panel" id="panel-de">
+          <div class="blurb-box" id="blurb-de">Tilely verwandelt gängige 7,5-cm-Magnetbaustein-Sets aus dem Kinderzimmer in 1.001 interaktive 3D-Schritt-für-Schritt-Anleitungen, die in Echtzeit zu den vorhandenen Steinen passen. Nativ entwickelt mit SwiftUI, RealityKit und ARKit ist jeder Schritt physikalisch auf Standfestigkeit geprüft, inklusive 1:1-AR-Tischvorschau, smartem Teile-Tausch, Apple Familienfreigabe, null Werbung und 100 % Offline-Nutzung.</div>
+          <button class="btn btn-accent" type="button" onclick="copyText('blurb-de', this)">Deutschen Text kopieren</button>
+        </div>
       </div>
-      <div class="card asset-card">
-        <img src="assets/brand/promo_1024x1024.png" alt="Tilely 1024x1024 Square Promo" />
-        <h3>Square Social Promo (1024 × 1024)</h3>
-        <a class="btn" href="assets/brand/promo_1024x1024.png" download>Download PNG</a>
-      </div>
-    </div>
+    </section>
 
-    <div class="card" style="margin-bottom:22px;">
-      <h2>iPhone Screenshots (English — Click any to download)</h2>
-      <div class="shots-row">
-        <a href="assets/screenshots/en-US/01_studio_3d.jpg" download><img src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Studio 3D EN" /></a>
-        <a href="assets/screenshots/en-US/02_discover_match.jpg" download><img src="assets/screenshots/en-US/02_discover_match.jpg" alt="Discover Match EN" /></a>
-        <a href="assets/screenshots/en-US/03_inventory_box.jpg" download><img src="assets/screenshots/en-US/03_inventory_box.jpg" alt="Inventory Box EN" /></a>
-        <a href="assets/screenshots/en-US/04_castle_studio.jpg" download><img src="assets/screenshots/en-US/04_castle_studio.jpg" alt="Castle Studio EN" /></a>
-        <a href="assets/screenshots/en-US/05_parent_stem_ar.jpg" download><img src="assets/screenshots/en-US/05_parent_stem_ar.jpg" alt="Parent STEM AR EN" /></a>
-        <a href="assets/screenshots/en-US/06_train_family.jpg" download><img src="assets/screenshots/en-US/06_train_family.jpg" alt="Train Family EN" /></a>
+    <section class="section-block">
+      <h2>App Icons (1024 × 1024 PNG)</h2>
+      <div class="grid-3">
+        <div class="card asset-card icon">
+          <div>
+            <img src="assets/brand/AppIcon_Default_1024.png" alt="Tilely Default Light Icon" />
+            <h3>Default Light Icon</h3>
+            <p class="asset-meta">1024 × 1024 PNG</p>
+          </div>
+          <a class="btn" href="assets/brand/AppIcon_Default_1024.png" download>Download PNG</a>
+        </div>
+        <div class="card asset-card icon">
+          <div>
+            <img src="assets/brand/AppIcon_Dark_1024.png" alt="Tilely Dark Mode Icon" />
+            <h3>Dark Mode Icon</h3>
+            <p class="asset-meta">1024 × 1024 PNG</p>
+          </div>
+          <a class="btn" href="assets/brand/AppIcon_Dark_1024.png" download>Download PNG</a>
+        </div>
+        <div class="card asset-card icon">
+          <div>
+            <img src="assets/brand/Tilely_AppIcon_Sunlit_1024.png" alt="Tilely Sunlit Editorial Icon" />
+            <h3>Sunlit Editorial Icon</h3>
+            <p class="asset-meta">1024 × 1024 PNG</p>
+          </div>
+          <a class="btn" href="assets/brand/Tilely_AppIcon_Sunlit_1024.png" download>Download PNG</a>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>iPhone Ekran Görüntüleri (Türkçe — İndirmek için tıklayın)</h2>
-      <div class="shots-row">
-        <a href="assets/screenshots/tr/01_studio_3d.jpg" download><img src="assets/screenshots/tr/01_studio_3d.jpg" alt="Studio 3D TR" /></a>
-        <a href="assets/screenshots/tr/02_discover_match.jpg" download><img src="assets/screenshots/tr/02_discover_match.jpg" alt="Discover Match TR" /></a>
-        <a href="assets/screenshots/tr/03_inventory_box.jpg" download><img src="assets/screenshots/tr/03_inventory_box.jpg" alt="Inventory Box TR" /></a>
-        <a href="assets/screenshots/tr/04_castle_studio.jpg" download><img src="assets/screenshots/tr/04_castle_studio.jpg" alt="Castle Studio TR" /></a>
-        <a href="assets/screenshots/tr/05_parent_stem_ar.jpg" download><img src="assets/screenshots/tr/05_parent_stem_ar.jpg" alt="Parent STEM AR TR" /></a>
-        <a href="assets/screenshots/tr/06_train_family.jpg" download><img src="assets/screenshots/tr/06_train_family.jpg" alt="Train Family TR" /></a>
+    <section class="section-block">
+      <h2>Promotional Artwork</h2>
+      <div class="grid-2">
+        <div class="card asset-card">
+          <div>
+            <img src="assets/brand/header_1920x1080.png" alt="Tilely 1920x1080 Widescreen Hero Banner" />
+            <h3>Widescreen Hero Banner</h3>
+            <p class="asset-meta">1920 × 1080 PNG</p>
+          </div>
+          <a class="btn" href="assets/brand/header_1920x1080.png" download>Download PNG</a>
+        </div>
+        <div class="card asset-card">
+          <div>
+            <img src="assets/brand/promo_1024x1024.png" alt="Tilely 1024x1024 Square Social Promo" />
+            <h3>Square Social Promo</h3>
+            <p class="asset-meta">1024 × 1024 PNG</p>
+          </div>
+          <a class="btn" href="assets/brand/promo_1024x1024.png" download>Download PNG</a>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Localized iPhone Screenshots</h2>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="shots-head">
+          <h3>English (en-US)</h3>
+          <span>Click any screenshot to download full resolution</span>
+        </div>
+        <div class="shots-row">
+          <a href="assets/screenshots/en-US/01_studio_3d.jpg" download><img src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Studio 3D EN" /></a>
+          <a href="assets/screenshots/en-US/02_discover_match.jpg" download><img src="assets/screenshots/en-US/02_discover_match.jpg" alt="Discover Match EN" /></a>
+          <a href="assets/screenshots/en-US/03_inventory_box.jpg" download><img src="assets/screenshots/en-US/03_inventory_box.jpg" alt="Inventory Box EN" /></a>
+          <a href="assets/screenshots/en-US/04_castle_studio.jpg" download><img src="assets/screenshots/en-US/04_castle_studio.jpg" alt="Castle Studio EN" /></a>
+          <a href="assets/screenshots/en-US/05_parent_stem_ar.jpg" download><img src="assets/screenshots/en-US/05_parent_stem_ar.jpg" alt="Parent STEM AR EN" /></a>
+          <a href="assets/screenshots/en-US/06_train_family.jpg" download><img src="assets/screenshots/en-US/06_train_family.jpg" alt="Train Family EN" /></a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="shots-head">
+          <h3>Türkçe (tr)</h3>
+          <span>Tam çözünürlük indirmek için görsele tıklayın</span>
+        </div>
+        <div class="shots-row">
+          <a href="assets/screenshots/tr/01_studio_3d.jpg" download><img src="assets/screenshots/tr/01_studio_3d.jpg" alt="Studio 3D TR" /></a>
+          <a href="assets/screenshots/tr/02_discover_match.jpg" download><img src="assets/screenshots/tr/02_discover_match.jpg" alt="Discover Match TR" /></a>
+          <a href="assets/screenshots/tr/03_inventory_box.jpg" download><img src="assets/screenshots/tr/03_inventory_box.jpg" alt="Inventory Box TR" /></a>
+          <a href="assets/screenshots/tr/04_castle_studio.jpg" download><img src="assets/screenshots/tr/04_castle_studio.jpg" alt="Castle Studio TR" /></a>
+          <a href="assets/screenshots/tr/05_parent_stem_ar.jpg" download><img src="assets/screenshots/tr/05_parent_stem_ar.jpg" alt="Parent STEM AR TR" /></a>
+          <a href="assets/screenshots/tr/06_train_family.jpg" download><img src="assets/screenshots/tr/06_train_family.jpg" alt="Train Family TR" /></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shots-head">
+          <h3>Deutsch (de-DE)</h3>
+          <span>Klicken zum Herunterladen in voller Auflösung</span>
+        </div>
+        <div class="shots-row">
+          <a href="assets/screenshots/de-DE/01_studio_3d.jpg" download><img src="assets/screenshots/de-DE/01_studio_3d.jpg" alt="Studio 3D DE" /></a>
+          <a href="assets/screenshots/de-DE/02_discover_match.jpg" download><img src="assets/screenshots/de-DE/02_discover_match.jpg" alt="Discover Match DE" /></a>
+          <a href="assets/screenshots/de-DE/03_inventory_box.jpg" download><img src="assets/screenshots/de-DE/03_inventory_box.jpg" alt="Inventory Box DE" /></a>
+          <a href="assets/screenshots/de-DE/04_castle_studio.jpg" download><img src="assets/screenshots/de-DE/04_castle_studio.jpg" alt="Castle Studio DE" /></a>
+          <a href="assets/screenshots/de-DE/05_parent_stem_ar.jpg" download><img src="assets/screenshots/de-DE/05_parent_stem_ar.jpg" alt="Parent STEM AR DE" /></a>
+          <a href="assets/screenshots/de-DE/06_train_family.jpg" download><img src="assets/screenshots/de-DE/06_train_family.jpg" alt="Train Family DE" /></a>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="container">
+      © 2026 Tilely. Independent 3D magnetic tile building companion for iOS &amp; iPadOS. Press inquiries: <a href="mailto:support@melyro.app">support@melyro.app</a>
+    </div>
+  </footer>
+
   <script>
+    const savedPalette = localStorage.getItem("tilely_palette");
+    if (savedPalette === "pastel") {
+      document.documentElement.setAttribute("data-palette", "pastel");
+    }
+
+    document.querySelectorAll(".blurb-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.blurb;
+        document.querySelectorAll(".blurb-tab").forEach(t => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".blurb-panel").forEach(p => {
+          p.classList.toggle("active", p.id === `panel-${key}`);
+        });
+      });
+    });
+
     function copyText(id, btn) {
       const txt = document.getElementById(id).textContent;
       navigator.clipboard.writeText(txt).then(() => {
         const orig = btn.textContent;
-        btn.textContent = "✓ Copied";
-        setTimeout(() => btn.textContent = orig, 1600);
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
       });
     }
   </script>

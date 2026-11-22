@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="classic">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tilely — 1,001 Interactive 3D Magnetic Tile Builds for iOS &amp; iPadOS</title>
+  <title>Tilely: 1,001 Interactive 3D Magnetic Tile Builds for iOS &amp; iPadOS</title>
   <meta name="description" content="Turn the magnetic tiles already in your playroom into 1,001 physics-verified 3D step-by-step building guides. Match the 24 shapes in your box, preview life-size in 1:1 AR, 100% offline with zero ads." />
-  <meta property="og:title" content="Tilely — 1,001 Interactive 3D Magnetic Tile Builds" />
+  <meta property="og:title" content="Tilely: 1,001 Interactive 3D Magnetic Tile Builds" />
   <meta property="og:description" content="Match the magnetic tiles you already own to 1,001 step-by-step 3D builds with 1:1 AR tabletop preview. Zero ads, 100% offline, Apple Family Sharing." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/brand/header_1920x1080.png" />
@@ -16,116 +16,275 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+/* hallmark: v2.0.0 | theme: custom | genre: playful | signature: live My Box build matcher + Classic/Pastel acrylic palette toggle */
     :root {
-      --bg: #FAF7F2;
-      --bg-warm: #F3EDE3;
-      --surface: #FFFFFF;
-      --ink: #171923;
-      --ink-muted: #55596B;
-      --line: rgba(23, 25, 35, 0.09);
-      --ruby: #DC4358;
-      --amber: #E89A2A;
-      --cobalt: #256BE0;
-      --emerald: #179667;
-      --radius-lg: 28px;
-      --radius-md: 18px;
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --bg: #F8F7F4;
+      --bg-warm: #EFECE5;
+      --surface: #FDFDFC;
+      --surface-glass: rgba(253, 253, 252, 0.88);
+      --nav-bg: rgba(248, 247, 244, 0.9);
+      --ink: #141721;
+      --ink-soft: #2A2F3D;
+      --ink-muted: #52586A;
+      --ink-on-dark: #F8F9FA;
+      --ink-on-dark-muted: rgba(248, 249, 250, 0.78);
+      --surface-dark: #141721;
+      --surface-dark-elevated: #1D2231;
+      --line: rgba(20, 23, 33, 0.09);
+      --line-strong: rgba(20, 23, 33, 0.18);
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --surface-dark-chip: rgba(255, 255, 255, 0.12);
+      --surface-dark-ghost: rgba(255, 255, 255, 0.1);
+      --surface-hover-soft: rgba(255, 255, 255, 0.72);
+      --phone-bezel: #12151E;
+      --phone-rim: rgba(255, 255, 255, 0.18);
+
+      /* Classic Jewel Palette Tokens */
+      --classic-cobalt: #1E63DC;
+      --classic-ruby: #D93B54;
+      --classic-emerald: #0E7B55;
+      --classic-amber: #DF8A19;
+      --classic-amber-ink: #8C5205;
+      --classic-cobalt-soft: rgba(30, 99, 220, 0.11);
+      --classic-cobalt-border: rgba(30, 99, 220, 0.18);
+      --classic-ruby-soft: rgba(217, 59, 84, 0.11);
+      --classic-emerald-soft: rgba(14, 123, 85, 0.12);
+      --classic-emerald-border: rgba(14, 123, 85, 0.62);
+      --classic-amber-soft: rgba(223, 138, 25, 0.15);
+      --classic-cobalt-glass: rgba(30, 99, 220, 0.24);
+      --classic-ruby-glass: rgba(217, 59, 84, 0.22);
+      --classic-emerald-glass: rgba(14, 123, 85, 0.22);
+      --classic-amber-glass: rgba(223, 138, 25, 0.24);
+      --classic-shadow-accent: 0 18px 42px rgba(30, 99, 220, 0.16);
+
+      /* Pastel Palette Tokens */
+      --pastel-cobalt: #4D88D6;
+      --pastel-ruby: #D86C87;
+      --pastel-emerald: #2D8668;
+      --pastel-amber: #D9A243;
+      --pastel-amber-ink: #7D5815;
+      --pastel-cobalt-soft: rgba(77, 136, 214, 0.14);
+      --pastel-cobalt-border: rgba(77, 136, 214, 0.22);
+      --pastel-ruby-soft: rgba(216, 108, 135, 0.14);
+      --pastel-emerald-soft: rgba(45, 134, 104, 0.14);
+      --pastel-emerald-border: rgba(45, 134, 104, 0.62);
+      --pastel-amber-soft: rgba(217, 162, 67, 0.18);
+      --pastel-cobalt-glass: rgba(114, 168, 236, 0.34);
+      --pastel-ruby-glass: rgba(235, 142, 165, 0.32);
+      --pastel-emerald-glass: rgba(102, 198, 165, 0.32);
+      --pastel-amber-glass: rgba(238, 193, 108, 0.34);
+      --pastel-shadow-accent: 0 18px 42px rgba(77, 136, 214, 0.18);
+
+      /* Active Semantic Tile Tokens */
+      --tile-cobalt: var(--classic-cobalt);
+      --tile-ruby: var(--classic-ruby);
+      --tile-emerald: var(--classic-emerald);
+      --tile-amber: var(--classic-amber);
+      --tile-amber-ink: var(--classic-amber-ink);
+      --tile-cobalt-soft: var(--classic-cobalt-soft);
+      --tile-cobalt-border: var(--classic-cobalt-border);
+      --tile-ruby-soft: var(--classic-ruby-soft);
+      --tile-emerald-soft: var(--classic-emerald-soft);
+      --tile-emerald-border: var(--classic-emerald-border);
+      --tile-amber-soft: var(--classic-amber-soft);
+      --tile-cobalt-glass: var(--classic-cobalt-glass);
+      --tile-ruby-glass: var(--classic-ruby-glass);
+      --tile-emerald-glass: var(--classic-emerald-glass);
+      --tile-amber-glass: var(--classic-amber-glass);
+      --ready-pill-bg: #0D7A54;
+      --ready-pill-ink: #FFFFFF;
+
+      --accent: var(--tile-cobalt);
+      --accent-soft: var(--tile-cobalt-soft);
+      --specular: rgba(255, 255, 255, 0.65);
+      --specular-soft: rgba(255, 255, 255, 0.28);
+
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
       --radius-sm: 12px;
-      --shadow-soft: 0 18px 50px rgba(23, 25, 35, 0.07);
-      --shadow-phone: 0 28px 70px rgba(23, 25, 35, 0.16), 0 4px 14px rgba(23, 25, 35, 0.08);
+      --radius-pill: 999px;
+
+      --shadow-xs: 0 2px 6px rgba(20, 23, 33, 0.08);
+      --shadow-sm: 0 4px 12px rgba(20, 23, 33, 0.08);
+      --shadow-btn: 0 10px 24px rgba(20, 23, 33, 0.18);
+      --shadow-card: 0 14px 38px rgba(20, 23, 33, 0.06), 0 2px 6px rgba(20, 23, 33, 0.04);
+      --shadow-elevated: 0 26px 64px rgba(20, 23, 33, 0.15), 0 6px 18px rgba(20, 23, 33, 0.07);
+      --shadow-tile: 0 14px 28px rgba(20, 23, 33, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -2px 0 rgba(20, 23, 33, 0.08);
+      --shadow-accent: var(--classic-shadow-accent);
+
+      --container-max: 1180px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html[data-palette="pastel"] {
+      --tile-cobalt: var(--pastel-cobalt);
+      --tile-ruby: var(--pastel-ruby);
+      --tile-emerald: var(--pastel-emerald);
+      --tile-amber: var(--pastel-amber);
+      --tile-amber-ink: var(--pastel-amber-ink);
+      --tile-cobalt-soft: var(--pastel-cobalt-soft);
+      --tile-cobalt-border: var(--pastel-cobalt-border);
+      --tile-ruby-soft: var(--pastel-ruby-soft);
+      --tile-emerald-soft: var(--pastel-emerald-soft);
+      --tile-emerald-border: var(--pastel-emerald-border);
+      --tile-amber-soft: var(--pastel-amber-soft);
+      --tile-cobalt-glass: var(--pastel-cobalt-glass);
+      --tile-ruby-glass: var(--pastel-ruby-glass);
+      --tile-emerald-glass: var(--pastel-emerald-glass);
+      --tile-amber-glass: var(--pastel-amber-glass);
+      --shadow-accent: var(--pastel-shadow-accent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      overflow-x: clip;
+      font-family: var(--font-body);
+      font-size: 16px;
       line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    h1, h2, h3, .display {
-      font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
+    h1, h2, h3, h4, .display {
+      font-family: var(--font-display);
+      letter-spacing: -0.028em;
+      line-height: 1.07;
       margin: 0;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+      min-width: 0;
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
+    button, input { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     .container {
-      width: min(1160px, 100% - 40px);
-      margin: 0 auto;
+      width: min(var(--container-max), 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Subtle translucent acrylic tile chip utility */
+    .acrylic-chip {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1.5px solid var(--specular);
+      box-shadow: var(--shadow-tile);
+      overflow: hidden;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+    .acrylic-chip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--specular) 0%, var(--specular-soft) 36%, transparent 56%);
+      pointer-events: none;
     }
 
     /* Navigation */
     header.nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(250, 247, 242, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      z-index: 60;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
+
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 74px;
+      gap: 18px;
+      min-height: 68px;
     }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-family: 'Bricolage Grotesque', sans-serif;
+      gap: 11px;
+      font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+      flex: none;
     }
+
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(23, 25, 35, 0.12);
+      box-shadow: var(--shadow-sm);
     }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.94rem;
+      gap: 26px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
+
+    .nav-links a {
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
     .nav-links a:hover { color: var(--ink); }
+
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex: none;
     }
+
     .lang-switch {
       display: inline-flex;
-      background: var(--bg-warm);
-      padding: 4px;
-      border-radius: 999px;
+      background-color: var(--bg-warm);
+      padding: 3px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
     }
+
     .lang-btn {
       border: 0;
-      background: transparent;
+      background-color: transparent;
       color: var(--ink-muted);
-      font: 600 0.78rem/1 'Plus Jakarta Sans', sans-serif;
-      padding: 7px 11px;
-      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
+
     .lang-btn.active {
-      background: var(--surface);
+      background-color: var(--surface);
       color: var(--ink);
-      box-shadow: 0 2px 6px rgba(23, 25, 35, 0.08);
+      box-shadow: var(--shadow-xs);
     }
 
     /* Buttons */
@@ -133,365 +292,967 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 13px 22px;
-      border-radius: 999px;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
       font-weight: 700;
-      font-size: 0.95rem;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      font-size: 0.94rem;
+      line-height: 1.1;
+      white-space: nowrap;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+
     .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+
     .btn-primary {
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(23, 25, 35, 0.18);
+      background-color: var(--ink);
+      color: var(--ink-on-dark);
+      box-shadow: var(--shadow-btn);
     }
-    .btn-primary:hover { background: #262A3A; }
+    .btn-primary:hover { background-color: var(--ink-soft); }
+
     .btn-secondary {
-      background: var(--surface);
+      background-color: var(--surface);
       color: var(--ink);
-      border-color: var(--line);
+      border-color: var(--line-strong);
     }
-    .btn-secondary:hover { border-color: rgba(23, 25, 35, 0.24); }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+      box-shadow: var(--shadow-accent);
+    }
+    .btn-accent:hover { filter: brightness(0.94); }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+    }
 
     /* Hero */
     .hero {
-      padding: 64px 0 84px;
+      padding: 40px 0 56px;
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
     }
+
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 56px;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 48px;
       align-items: center;
     }
-    .eyebrow {
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--surface);
+      gap: 10px;
+      padding: 8px 16px 8px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface);
       border: 1px solid var(--line);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--ink-muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
     }
-    .tile-dots {
+
+    .swatch-strip {
       display: inline-flex;
       gap: 4px;
     }
-    .tile-dots span {
+
+    .swatch-strip span {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--specular);
+      transition: background-color 0.25s ease;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 4.7vw, 4.15rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+      max-width: 13ch;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+      transition: color 0.25s ease;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    /* Classic vs Pastel Palette Switcher */
+    .palette-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 6px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .palette-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .palette-segmented {
+      display: inline-flex;
+      background-color: var(--bg-warm);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      gap: 2px;
+    }
+
+    .palette-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .palette-btn.active {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .palette-dots i {
       width: 8px;
       height: 8px;
       border-radius: 2px;
-      display: inline-block;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-    .hero h1 .accent {
-      color: var(--cobalt);
-    }
-    .hero-lead {
-      font-size: 1.12rem;
-      color: var(--ink-muted);
-      max-width: 560px;
-      margin: 0 0 30px;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      max-width: 540px;
-    }
-    .trust-item strong {
       display: block;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 1.35rem;
+    }
+
+    /* Hero Stage with Translucent Acrylic Tiles */
+    .hero-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 18px 12px;
+      min-width: 0;
+    }
+
+    .acrylic-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .acrylic-tile {
+      position: absolute;
+      border-radius: 24px;
+      border: 2px solid var(--specular);
+      box-shadow: var(--shadow-tile);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .acrylic-tile::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 16px;
+      border: 1.5px solid var(--specular-soft);
+    }
+
+    .acrylic-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--specular) 0%, transparent 48%);
+      opacity: 0.65;
+    }
+
+    .acrylic-tile.t-cobalt {
+      width: 196px;
+      height: 196px;
+      top: 14px;
+      left: 10px;
+      background-color: var(--tile-cobalt-glass);
+      transform: rotate(-11deg);
+    }
+
+    .acrylic-tile.t-amber {
+      width: 158px;
+      height: 158px;
+      top: 44px;
+      right: 6px;
+      background-color: var(--tile-amber-glass);
+      transform: rotate(13deg);
+    }
+
+    .acrylic-tile.t-emerald {
+      width: 176px;
+      height: 176px;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--tile-emerald-glass);
+      transform: rotate(8deg);
+    }
+
+    .acrylic-tile.t-ruby {
+      width: 144px;
+      height: 144px;
+      bottom: 18px;
+      right: 22px;
+      background-color: var(--tile-ruby-glass);
+      transform: rotate(-14deg);
+    }
+
+    /* Elevated iPhone Frame with 3D Tilt */
+    .phone-tilt-wrap {
+      position: relative;
+      z-index: 2;
+      perspective: 1100px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(298px, 78vw);
+      background-color: var(--phone-bezel);
+      padding: 10px;
+      border-radius: 46px;
+      border: 1px solid var(--phone-rim);
+      box-shadow: var(--shadow-elevated);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.22s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .phone-screen {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      aspect-ratio: 1320 / 2868;
+      background-color: var(--surface);
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-pill {
+      position: absolute;
+      z-index: 3;
+      background-color: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .stage-pill.top { top: 28px; left: -6px; }
+    .stage-pill.bottom { bottom: 32px; right: -6px; }
+
+    .stage-pill .chip-mini {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--specular);
+      flex: none;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Proof Strip Band */
+    .proof-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background-color: var(--surface);
+      padding: 24px 0;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .proof-item strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .trust-item span {
-      font-size: 0.82rem;
+
+    .proof-item span {
+      font-size: 0.86rem;
       color: var(--ink-muted);
       font-weight: 500;
     }
 
-    /* Phone Showcase */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .tile-halo {
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      border-radius: 44px;
-      transform: rotate(-8deg);
-      background:
-        linear-gradient(135deg, rgba(37, 107, 224, 0.14), rgba(23, 150, 103, 0.12) 55%, rgba(232, 154, 42, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      z-index: 0;
-    }
-    .phone-frame {
-      position: relative;
-      z-index: 1;
-      width: min(312px, 84vw);
-      background: #14161F;
-      padding: 11px;
-      border-radius: 44px;
-      box-shadow: var(--shadow-phone);
-    }
-    .phone-frame img {
-      width: 100%;
-      border-radius: 34px;
-      aspect-ratio: 1320 / 2868;
-      object-fit: cover;
-      background: #fff;
-    }
-    .float-badge {
-      position: absolute;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 11px 15px;
-      box-shadow: 0 14px 32px rgba(23, 25, 35, 0.1);
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .float-badge.top { top: 28px; left: -12px; }
-    .float-badge.bottom { bottom: 34px; right: -12px; }
-    .badge-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      flex: none;
-    }
-
     /* Sections */
-    section { padding: 84px 0; }
-    .section-head {
-      max-width: 680px;
-      margin-bottom: 46px;
-    }
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--cobalt);
-      margin-bottom: 10px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-    .section-head p {
-      color: var(--ink-muted);
-      font-size: 1.04rem;
-      margin: 0;
+    section.section {
+      padding: 84px 0;
     }
 
-    /* How It Works 3-Step */
-    .steps-band {
-      background: var(--bg-warm);
+    section.section-tinted {
+      background-color: var(--bg-warm);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      transition: color 0.25s ease;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.95rem, 3.6vw, 2.95rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    /* Interactive My Box Live Build Matcher */
+    .matcher-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .matcher-controls,
+    .matcher-results {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .preset-btn:hover { border-color: var(--accent); }
+    .preset-btn:active { transform: scale(0.98); }
+
+    .preset-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    .tile-sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tile-control {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tile-control:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .tile-control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tile-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tile-shape-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: var(--ink-on-dark);
+      flex: none;
+    }
+
+    .tile-name-wrap strong {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .tile-name-wrap span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .step-btn:hover { background-color: var(--bg-warm); }
+    .step-btn:active { transform: scale(0.94); }
+
+    .stepper-val {
+      min-width: 28px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Matcher Live Output */
+    .matcher-results {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      border-color: var(--line-dark);
+    }
+
+    .matcher-meter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .matcher-count {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matcher-of {
+      font-size: 0.94rem;
+      color: var(--ink-on-dark-muted);
+      font-weight: 600;
+    }
+
+    .matcher-sub {
+      margin: 6px 0 14px;
+      color: var(--ink-on-dark-muted);
+      font-size: 0.93rem;
+    }
+
+    .meter-track {
+      height: 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-dark-chip);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0.42);
+      background-color: var(--tile-emerald);
+      border-radius: var(--radius-sm);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .sample-builds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sample-build {
+      background-color: var(--surface-dark-elevated);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .sample-build.ready {
+      border-color: var(--tile-emerald-border);
+    }
+
+    .sample-build.almost {
+      opacity: 0.72;
+    }
+
+    .sample-build-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sample-build h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-on-dark);
+    }
+
+    .sample-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .sample-build.ready .sample-status {
+      background-color: var(--ready-pill-bg);
+      color: var(--ready-pill-ink);
+    }
+
+    .sample-build.almost .sample-status {
+      background-color: var(--surface-dark-chip);
+      color: var(--ink-on-dark-muted);
+    }
+
+    .sample-meta {
+      font-size: 0.82rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .matcher-footnote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 0.84rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Cinematic App Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .showcase-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .showcase-tab {
+      text-align: left;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .showcase-tab:hover {
+      background-color: var(--surface-hover-soft);
+    }
+
+    .showcase-tab.active {
+      background-color: var(--surface);
+      border-color: var(--line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+      background-color: var(--bg-warm);
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .showcase-tab.active .tab-index {
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    .showcase-tab strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .showcase-tab span {
+      display: block;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    .showcase-pedestal {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crossfade-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.32s ease;
+    }
+
+    .crossfade-layer.is-hidden {
+      opacity: 0;
+    }
+
+    .showcase-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .icon-circle-btn:active { transform: scale(0.95); }
+
+    .pill-indicators {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      padding: 0;
+      background-color: var(--line-strong);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pill-dot.active {
+      background-color: var(--accent);
+      transform: scale(1.35);
+    }
+
+    /* How It Works 3-Column Editorial Band */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
+
     .step-card {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
+
     .step-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      font-family: 'Bricolage Grotesque', sans-serif;
+      width: 42px;
+      height: 42px;
+      font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.05rem;
-      color: #fff;
+      font-size: 1.12rem;
+      color: var(--ink-on-dark);
       margin-bottom: 18px;
     }
+
     .step-card h3 {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       margin-bottom: 10px;
     }
+
     .step-card p {
       margin: 0;
       color: var(--ink-muted);
       font-size: 0.95rem;
     }
 
-    /* Interactive Screenshot Gallery */
-    .gallery-wrap {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .gallery-tabs {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .gallery-tab {
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .gallery-tab:hover {
-      background: rgba(255, 255, 255, 0.7);
-    }
-    .gallery-tab.active {
-      background: var(--surface);
-      border-color: var(--line);
-      box-shadow: var(--shadow-soft);
-    }
-    .gallery-tab strong {
-      display: block;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 1.12rem;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .gallery-tab span {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-    .gallery-stage {
-      display: flex;
-      justify-content: center;
-      background: var(--bg-warm);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 36px 24px;
-    }
-
-    /* Bento Features */
-    .bento {
+    /* Asymmetric 5-Cell Bento Grid */
+    .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 20px;
     }
+
     .bento-card {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
     }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
-    .bento-pill {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+
+    .bento-card.span-7 { grid-column: span 7; }
+    .bento-card.span-5 { grid-column: span 5; }
+    .bento-card.span-4 { grid-column: span 4; }
+
+    .bento-card.tone-cobalt {
+      background-color: var(--tile-cobalt-soft);
+      border-color: var(--tile-cobalt-border);
     }
-    .pill-cobalt { background: rgba(37, 107, 224, 0.1); color: var(--cobalt); }
-    .pill-emerald { background: rgba(23, 150, 103, 0.11); color: var(--emerald); }
-    .pill-ruby { background: rgba(220, 67, 88, 0.1); color: var(--ruby); }
-    .pill-amber { background: rgba(232, 154, 42, 0.14); color: #A66509; }
+
+    .bento-card.tone-dark {
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      border-color: var(--line-dark);
+    }
+
+    .bento-card.tone-dark p {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .bento-card.tone-warm {
+      background-color: var(--bg-warm);
+    }
+
     .bento-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 10px;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
     }
+
     .bento-card p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+    }
+
+    .palette-preview-tiles {
+      display: flex;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .palette-preview-tiles span {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
     }
 
     /* Pricing */
-    .pricing-band {
-      background: var(--bg-warm);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       align-items: stretch;
     }
+
     .price-card {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--shadow-card);
     }
+
     .price-card.featured {
-      border: 2px solid var(--cobalt);
-      box-shadow: 0 22px 54px rgba(37, 107, 224, 0.14);
-      position: relative;
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-accent);
     }
+
     .price-badge {
       display: inline-block;
-      background: var(--cobalt);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 800;
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       margin-bottom: 14px;
-      align-self: flex-start;
     }
+
     .price-value {
-      font-family: 'Bricolage Grotesque', sans-serif;
+      font-family: var(--font-display);
       font-size: 2.3rem;
       font-weight: 800;
-      margin: 12px 0 6px;
+      margin: 10px 0 6px;
+      font-variant-numeric: tabular-nums;
     }
+
     .price-sub {
       color: var(--ink-muted);
       font-size: 0.88rem;
       margin-bottom: 20px;
     }
+
     .price-list {
       list-style: none;
       padding: 0;
@@ -501,29 +1262,38 @@
       gap: 10px;
       font-size: 0.93rem;
     }
+
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
     .price-list li::before {
       content: "✓";
-      color: var(--emerald);
+      color: var(--tile-emerald);
       font-weight: 800;
-      margin-right: 9px;
+      flex: none;
     }
 
     /* FAQ */
-    .faq-list {
+    .faq-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
+
     details.faq-item {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 20px 22px;
     }
+
     details.faq-item summary {
-      font-family: 'Bricolage Grotesque', sans-serif;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -531,60 +1301,74 @@
       align-items: center;
       gap: 12px;
     }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
     details.faq-item summary::after {
       content: "+";
       font-size: 1.3rem;
-      color: var(--cobalt);
+      color: var(--accent);
       font-weight: 700;
+      flex: none;
     }
+
     details.faq-item[open] summary::after { content: "−"; }
+
     details.faq-item p {
       margin: 12px 0 0;
       color: var(--ink-muted);
       font-size: 0.94rem;
     }
 
-    /* Final CTA + Footer */
-    .cta-box {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-radius: 34px;
-      padding: 56px 44px;
+    /* Final CTA */
+    .cta-banner {
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-xl);
+      padding: 48px 44px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
       align-items: center;
     }
-    .cta-box h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+
+    .cta-banner h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
       margin-bottom: 14px;
     }
-    .cta-box p {
-      color: rgba(255, 255, 255, 0.78);
+
+    .cta-banner p {
+      color: var(--ink-on-dark-muted);
       margin: 0 0 26px;
-      font-size: 1.02rem;
-    }
-    .cta-box .btn-primary {
-      background: #FFFFFF;
-      color: var(--ink);
-    }
-    .cta-box .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-    .cta-art {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 1rem;
+      max-width: 48ch;
     }
 
+    .cta-banner .btn-primary {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .cta-banner .btn-secondary {
+      background-color: var(--surface-dark-ghost);
+      color: var(--ink-on-dark);
+      border-color: var(--line-dark);
+    }
+
+    .cta-art {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+    }
+
+    /* Footer */
     footer {
-      padding: 46px 0 56px;
+      padding: 42px 0 54px;
       border-top: 1px solid var(--line);
       color: var(--ink-muted);
       font-size: 0.9rem;
     }
+
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -592,21 +1376,58 @@
       align-items: center;
       gap: 18px;
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       gap: 20px;
     }
+
     .footer-links a:hover { color: var(--ink); }
 
-    @media (max-width: 960px) {
-      .hero-grid, .gallery-wrap, .cta-box { grid-template-columns: 1fr; }
-      .steps-grid, .pricing-grid, .faq-list { grid-template-columns: 1fr; }
-      .span-7, .span-5, .span-4 { grid-column: span 12; }
+    /* Responsive */
+    @media (max-width: 1024px) {
       .nav-links { display: none; }
-      .float-badge.top { left: 4px; }
-      .float-badge.bottom { right: 4px; }
-      .cta-box { padding: 36px 26px; }
+      .hero-grid,
+      .matcher-shell,
+      .showcase-grid,
+      .cta-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .proof-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps-grid,
+      .pricing-grid,
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bento-card.span-7,
+      .bento-card.span-5,
+      .bento-card.span-4 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(var(--container-max), 100% - 32px); }
+      .hero { padding: 28px 0 44px; }
+      section.section { padding: 62px 0; }
+      .sample-builds-grid { grid-template-columns: 1fr; }
+      .matcher-controls, .matcher-results { padding: 22px; }
+      .cta-banner { padding: 32px 24px; }
+      .stage-pill.top { left: 6px; top: 12px; }
+      .stage-pill.bottom { right: 6px; bottom: 16px; }
+      .nav-cta-desktop { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .phone-frame { transform: none !important; }
     }
   </style>
 </head>
@@ -614,23 +1435,23 @@
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#">
-        <img src="assets/brand/icon-512.jpg" alt="Tilely App Icon" />
+        <img src="assets/brand/icon-512.jpg" alt="Tilely App Icon" width="36" height="36" />
         <span>Tilely</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#how" data-i18n="nav_how">How It Works</a>
+        <a href="#matcher" data-i18n="nav_matcher">Box Matcher</a>
         <a href="#screens" data-i18n="nav_screens">Inside the App</a>
-        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#how" data-i18n="nav_how">How It Works</a>
         <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
         <a href="press.html" data-i18n="nav_press">Media Kit</a>
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language">
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
-          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+          <button class="lang-btn" type="button" data-lang="de">DE</button>
         </div>
-        <a class="btn btn-primary" href="#download" data-i18n="nav_cta">Get Tilely</a>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="#download" data-i18n="nav_cta">Get Tilely</a>
       </div>
     </div>
   </header>
@@ -638,77 +1459,328 @@
   <main>
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="tile-dots" aria-hidden="true">
-              <span style="background:var(--ruby)"></span>
-              <span style="background:var(--amber)"></span>
-              <span style="background:var(--emerald)"></span>
-              <span style="background:var(--cobalt)"></span>
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="swatch-strip" aria-hidden="true">
+              <span style="background-color:var(--tile-ruby)"></span>
+              <span style="background-color:var(--tile-amber)"></span>
+              <span style="background-color:var(--tile-emerald)"></span>
+              <span style="background-color:var(--tile-cobalt)"></span>
             </span>
-            <span data-i18n="hero_eyebrow">iPhone &amp; iPad · 100% Offline · Zero Ads</span>
+            <span data-i18n="hero_badge">iPhone and iPad, 100% offline, zero ads</span>
           </div>
+
           <h1 data-i18n-html="hero_title">Turn your magnetic tiles into <span class="accent">1,001 3D builds.</span></h1>
+
           <p class="hero-lead" data-i18n="hero_lead">
-            Match the exact pieces sitting in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.
+            Match the exact pieces in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.
           </p>
-          <div class="hero-cta" id="download">
+
+          <div class="hero-actions" id="download">
             <a class="btn btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Download on the App Store</a>
-            <a class="btn btn-secondary" href="press.html" data-i18n="hero_cta_secondary">Press &amp; Creator Kit</a>
+            <a class="btn btn-secondary" href="#matcher" data-i18n="hero_cta_matcher">Try Box Matcher</a>
           </div>
-          <div class="trust-strip">
-            <div class="trust-item">
-              <strong>1,001</strong>
-              <span data-i18n="stat_models">Physics-verified 3D builds</span>
-            </div>
-            <div class="trust-item">
-              <strong>24</strong>
-              <span data-i18n="stat_shapes">Real tile shapes matched</span>
-            </div>
-            <div class="trust-item">
-              <strong>1:1 AR</strong>
-              <span data-i18n="stat_ar">True-scale tabletop preview</span>
+
+          <div class="palette-bar" role="group" aria-label="Tile color palette">
+            <span class="palette-label" data-i18n="palette_label">Tile palette</span>
+            <div class="palette-segmented">
+              <button class="palette-btn active" type="button" data-palette-choice="classic" aria-pressed="true">
+                <span class="palette-dots" aria-hidden="true">
+                  <i style="background-color:var(--classic-ruby)"></i>
+                  <i style="background-color:var(--classic-cobalt)"></i>
+                  <i style="background-color:var(--classic-emerald)"></i>
+                </span>
+                <span data-i18n="palette_classic">Classic</span>
+              </button>
+              <button class="palette-btn" type="button" data-palette-choice="pastel" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true">
+                  <i style="background-color:var(--pastel-ruby)"></i>
+                  <i style="background-color:var(--pastel-cobalt)"></i>
+                  <i style="background-color:var(--pastel-emerald)"></i>
+                </span>
+                <span data-i18n="palette_pastel">Pastel</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="tile-halo" aria-hidden="true"></div>
-          <div class="float-badge top">
-            <span class="badge-swatch" style="background:var(--emerald)"></span>
+        <div class="hero-stage">
+          <div class="acrylic-backdrop" aria-hidden="true">
+            <div class="acrylic-tile t-cobalt"></div>
+            <div class="acrylic-tile t-amber"></div>
+            <div class="acrylic-tile t-emerald"></div>
+            <div class="acrylic-tile t-ruby"></div>
+          </div>
+
+          <div class="stage-pill top">
+            <span class="chip-mini" style="background-color:var(--tile-emerald)"></span>
             <span data-i18n="badge_physics">Physics-verified steps</span>
           </div>
-          <div class="phone-frame">
-            <img id="hero-shot" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely 3D Magnetic Tile Studio on iPhone" />
+
+          <div class="phone-tilt-wrap" data-tilt-stage>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img id="hero-shot" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely 3D Magnetic Tile Studio on iPhone" />
+              </div>
+            </div>
           </div>
-          <div class="float-badge bottom">
-            <span class="badge-swatch" style="background:var(--amber)"></span>
+
+          <div class="stage-pill bottom">
+            <span class="chip-mini" style="background-color:var(--tile-amber)"></span>
             <span data-i18n="badge_family">Apple Family Sharing</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="steps-band" id="how">
+    <div class="proof-band">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <strong>1,001</strong>
+          <span data-i18n="stat_models">Physics-verified 3D builds</span>
+        </div>
+        <div class="proof-item">
+          <strong>24</strong>
+          <span data-i18n="stat_shapes">Real 7.5 cm shapes matched</span>
+        </div>
+        <div class="proof-item">
+          <strong>1:1 AR</strong>
+          <span data-i18n="stat_ar">True-scale tabletop preview</span>
+        </div>
+        <div class="proof-item">
+          <strong>100%</strong>
+          <span data-i18n="stat_offline">Offline play, zero ads</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive My Box Live Build Matcher -->
+    <section class="section section-tinted" id="matcher">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="how_tag">How It Works</span>
+          <h2 data-i18n="matcher_title">See how many builds your playroom box can make right now.</h2>
+          <p data-i18n="matcher_sub">Tap a starter preset or adjust the tile counts below. Tilely matches standard 7.5 cm (3-inch) magnetic building tile sets in real time.</p>
+        </div>
+
+        <div class="matcher-shell">
+          <div class="matcher-controls">
+            <div class="preset-row" role="group" aria-label="Box presets">
+              <button class="preset-btn active" type="button" data-preset="starter" data-i18n="preset_starter">60-Piece Starter</button>
+              <button class="preset-btn" type="button" data-preset="mega" data-i18n="preset_mega">100-Piece Mega Box</button>
+              <button class="preset-btn" type="button" data-preset="ballrun" data-i18n="preset_ballrun">Ball Run Set</button>
+            </div>
+
+            <div class="tile-sliders">
+              <div class="tile-control" data-tile="squares">
+                <div class="tile-control-top">
+                  <div class="tile-name-wrap">
+                    <span class="acrylic-chip tile-shape-icon" style="background-color:var(--tile-cobalt)" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+                    </span>
+                    <div>
+                      <strong data-i18n="tile_squares">Squares</strong>
+                      <span data-i18n="tile_squares_sub">Standard 7.5 cm &amp; large squares</span>
+                    </div>
+                  </div>
+                  <div class="stepper">
+                    <button class="step-btn" type="button" data-step="-4" aria-label="Decrease squares">−</button>
+                    <span class="stepper-val" id="val-squares">28</span>
+                    <button class="step-btn" type="button" data-step="4" aria-label="Increase squares">+</button>
+                  </div>
+                </div>
+                <input class="tile-range" id="range-squares" type="range" min="0" max="80" step="2" value="28" aria-label="Squares count" />
+              </div>
+
+              <div class="tile-control" data-tile="triangles">
+                <div class="tile-control-top">
+                  <div class="tile-name-wrap">
+                    <span class="acrylic-chip tile-shape-icon" style="background-color:var(--tile-ruby)" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.4L13.8 13H2.2L8 2.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div>
+                      <strong data-i18n="tile_triangles">Triangles</strong>
+                      <span data-i18n="tile_triangles_sub">Equilateral, isosceles &amp; right</span>
+                    </div>
+                  </div>
+                  <div class="stepper">
+                    <button class="step-btn" type="button" data-step="-4" aria-label="Decrease triangles">−</button>
+                    <span class="stepper-val" id="val-triangles">26</span>
+                    <button class="step-btn" type="button" data-step="4" aria-label="Increase triangles">+</button>
+                  </div>
+                </div>
+                <input class="tile-range" id="range-triangles" type="range" min="0" max="60" step="2" value="26" aria-label="Triangles count" />
+              </div>
+
+              <div class="tile-control" data-tile="arches">
+                <div class="tile-control-top">
+                  <div class="tile-name-wrap">
+                    <span class="acrylic-chip tile-shape-icon" style="background-color:var(--tile-emerald)" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13V7.5A5 5 0 0 1 13 7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    <div>
+                      <strong data-i18n="tile_arches">Arches &amp; Windows</strong>
+                      <span data-i18n="tile_arches_sub">Gates, fences &amp; castle doors</span>
+                    </div>
+                  </div>
+                  <div class="stepper">
+                    <button class="step-btn" type="button" data-step="-2" aria-label="Decrease arches">−</button>
+                    <span class="stepper-val" id="val-arches">4</span>
+                    <button class="step-btn" type="button" data-step="2" aria-label="Increase arches">+</button>
+                  </div>
+                </div>
+                <input class="tile-range" id="range-arches" type="range" min="0" max="24" step="1" value="4" aria-label="Arches count" />
+              </div>
+
+              <div class="tile-control" data-tile="tubes">
+                <div class="tile-control-top">
+                  <div class="tile-name-wrap">
+                    <span class="acrylic-chip tile-shape-icon" style="background-color:var(--tile-amber)" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4.5H9.5A3.5 3.5 0 0 1 13 8V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <div>
+                      <strong data-i18n="tile_tubes">Ball-Run Tubes &amp; Ramps</strong>
+                      <span data-i18n="tile_tubes_sub">Clear chutes, turns &amp; car ramps</span>
+                    </div>
+                  </div>
+                  <div class="stepper">
+                    <button class="step-btn" type="button" data-step="-4" aria-label="Decrease tubes">−</button>
+                    <span class="stepper-val" id="val-tubes">2</span>
+                    <button class="step-btn" type="button" data-step="4" aria-label="Increase tubes">+</button>
+                  </div>
+                </div>
+                <input class="tile-range" id="range-tubes" type="range" min="0" max="48" step="2" value="2" aria-label="Ball-run tubes count" />
+              </div>
+            </div>
+          </div>
+
+          <div class="matcher-results" aria-live="polite">
+            <div>
+              <div class="matcher-meter-head">
+                <div class="matcher-count" id="match-count">418</div>
+                <div class="matcher-of" id="match-of" data-i18n="matcher_of">of 1,001 builds ready now</div>
+              </div>
+              <p class="matcher-sub" id="match-summary">60 total pieces in your box — 42% of the catalog ready to build today.</p>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="match-meter"></div>
+              </div>
+            </div>
+
+            <div class="sample-builds-grid" id="sample-builds"></div>
+
+            <div class="matcher-footnote">
+              <span data-i18n="matcher_foot">Smart swaps included: 4 small squares automatically cover 1 large square.</span>
+              <a class="btn btn-accent btn-sm" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="matcher_cta">Match All 24 Shapes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic App Showcase -->
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="screens_title">Designed for parents and kids ages 3–8 to build side by side.</h2>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="showcase-tabs" id="gallery-tabs" role="tablist" aria-label="App screenshots">
+            <button class="showcase-tab active" type="button" role="tab" aria-selected="true" data-index="0" data-shot="01_studio_3d.jpg">
+              <span class="tab-index">1</span>
+              <div>
+                <strong data-i18n="tab1_t">Interactive 3D Studio</strong>
+                <span data-i18n="tab1_d">Orbit 360° in 120Hz RealityKit with crisp ghost-layer cues.</span>
+              </div>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-index="1" data-shot="02_discover_match.jpg">
+              <span class="tab-index">2</span>
+              <div>
+                <strong data-i18n="tab2_t">Real-Time “Build Now” Match</strong>
+                <span data-i18n="tab2_d">Instantly see which of 1,001 builds match the tiles you already own.</span>
+              </div>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-index="2" data-shot="03_inventory_box.jpg">
+              <span class="tab-index">3</span>
+              <div>
+                <strong data-i18n="tab3_t">24-Shape Box Workbench</strong>
+                <span data-i18n="tab3_d">Squares, triangles, arches, car bases, ramps &amp; ball-run tubes.</span>
+              </div>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-index="3" data-shot="04_castle_studio.jpg">
+              <span class="tab-index">4</span>
+              <div>
+                <strong data-i18n="tab4_t">Castles, Ball Runs, Dinos &amp; Ramps</strong>
+                <span data-i18n="tab4_d">14 curated categories sorted by age and difficulty.</span>
+              </div>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-index="4" data-shot="05_parent_stem_ar.jpg">
+              <span class="tab-index">5</span>
+              <div>
+                <strong data-i18n="tab5_t">1:1 Tabletop AR &amp; Parent STEM Prompts</strong>
+                <span data-i18n="tab5_d">Check true footprint on your table and spark curiosity about gravity &amp; balance.</span>
+              </div>
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-index="5" data-shot="06_train_family.jpg">
+              <span class="tab-index">6</span>
+              <div>
+                <strong data-i18n="tab6_t">Daily Challenge &amp; Private Build Journal</strong>
+                <span data-i18n="tab6_d">A fresh idea every day plus an on-device album of your child’s creations.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="showcase-pedestal" id="showcase-pedestal">
+            <div class="phone-tilt-wrap" data-tilt-stage>
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <img id="gallery-shot-a" class="crossfade-layer" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely App Screenshot" />
+                  <img id="gallery-shot-b" class="crossfade-layer is-hidden" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-controls">
+              <button class="icon-circle-btn" type="button" id="shot-prev" aria-label="Previous screenshot">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pill-indicators" id="shot-dots" role="tablist" aria-label="Select screenshot">
+                <button class="pill-dot active" type="button" data-index="0" aria-label="Screenshot 1"></button>
+                <button class="pill-dot" type="button" data-index="1" aria-label="Screenshot 2"></button>
+                <button class="pill-dot" type="button" data-index="2" aria-label="Screenshot 3"></button>
+                <button class="pill-dot" type="button" data-index="3" aria-label="Screenshot 4"></button>
+                <button class="pill-dot" type="button" data-index="4" aria-label="Screenshot 5"></button>
+                <button class="pill-dot" type="button" data-index="5" aria-label="Screenshot 6"></button>
+              </div>
+              <button class="icon-circle-btn" type="button" id="shot-next" aria-label="Next screenshot">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-tinted" id="how">
+      <div class="container">
+        <div class="section-head">
           <h2 data-i18n="how_title">From a pile of tiles to hands-on STEM play in 60 seconds.</h2>
           <p data-i18n="how_sub">No more guessing what fits your box or squinting at flat photos that collapse halfway through.</p>
         </div>
+
         <div class="steps-grid">
           <article class="step-card">
-            <div class="step-num" style="background:var(--ruby)">1</div>
+            <div class="acrylic-chip step-num" style="background-color:var(--tile-ruby)">1</div>
             <h3 data-i18n="step1_title">Tell Tilely what is in your box</h3>
             <p data-i18n="step1_desc">Pick a starter set preset or tap across 24 standard 7.5 cm tile shapes. Smart substitution even knows when 4 small squares can replace 1 large square.</p>
           </article>
           <article class="step-card">
-            <div class="step-num" style="background:var(--cobalt)">2</div>
+            <div class="acrylic-chip step-num" style="background-color:var(--tile-cobalt)">2</div>
             <h3 data-i18n="step2_title">Filter by “Build Now” &amp; orbit in 3D</h3>
             <p data-i18n="step2_desc">Browse only models your family can actually finish today. Rotate 360°, pinch to zoom, and step through every piece with magnetic snap cues.</p>
           </article>
           <article class="step-card">
-            <div class="step-num" style="background:var(--emerald)">3</div>
+            <div class="acrylic-chip step-num" style="background-color:var(--tile-emerald)">3</div>
             <h3 data-i18n="step3_title">Preview 1:1 in AR &amp; save memories</h3>
             <p data-i18n="step3_desc">Drop any castle, ball run, or car ramp life-size onto your floor before placing the first tile, then photograph finished builds in your private Build Journal.</p>
           </article>
@@ -716,91 +1788,66 @@
       </div>
     </section>
 
-    <section id="screens">
+    <!-- Asymmetric 5-Cell Bento -->
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="screens_tag">Inside Tilely</span>
-          <h2 data-i18n="screens_title">Designed for parents and kids ages 3–8 to build side by side.</h2>
-        </div>
-        <div class="gallery-wrap">
-          <div class="gallery-tabs" id="gallery-tabs">
-            <button class="gallery-tab active" data-shot="01_studio_3d.jpg">
-              <strong data-i18n="tab1_t">Interactive 3D Studio</strong>
-              <span data-i18n="tab1_d">Orbit 360° in 120Hz RealityKit with crisp ghost-layer cues.</span>
-            </button>
-            <button class="gallery-tab" data-shot="02_discover_match.jpg">
-              <strong data-i18n="tab2_t">Real-Time “Build Now” Match</strong>
-              <span data-i18n="tab2_d">Instantly see which of 1,001 builds match the tiles you already own.</span>
-            </button>
-            <button class="gallery-tab" data-shot="03_inventory_box.jpg">
-              <strong data-i18n="tab3_t">24-Shape Box Workbench</strong>
-              <span data-i18n="tab3_d">Squares, triangles, arches, car bases, ramps &amp; ball-run tubes.</span>
-            </button>
-            <button class="gallery-tab" data-shot="04_castle_studio.jpg">
-              <strong data-i18n="tab4_t">Castles, Ball Runs, Dinos &amp; Ramps</strong>
-              <span data-i18n="tab4_d">14 curated categories sorted by age and difficulty.</span>
-            </button>
-            <button class="gallery-tab" data-shot="05_parent_stem_ar.jpg">
-              <strong data-i18n="tab5_t">1:1 Tabletop AR &amp; Parent STEM Prompts</strong>
-              <span data-i18n="tab5_d">Check true footprint on your table and spark curiosity about gravity &amp; balance.</span>
-            </button>
-            <button class="gallery-tab" data-shot="06_train_family.jpg">
-              <strong data-i18n="tab6_t">Daily Challenge &amp; Private Build Journal</strong>
-              <span data-i18n="tab6_d">A fresh idea every day plus an on-device album of your child’s creations.</span>
-            </button>
-          </div>
-          <div class="gallery-stage">
-            <div class="phone-frame">
-              <img id="gallery-shot" src="assets/screenshots/en-US/01_studio_3d.jpg" alt="Tilely App Screenshot" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" style="padding-top:20px;">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-i18n="feat_tag">Why Families Switch to Tilely</span>
           <h2 data-i18n="feat_title">Built with real physics, native Apple craft, and zero dark patterns.</h2>
         </div>
-        <div class="bento">
-          <article class="bento-card span-7">
-            <span class="bento-pill pill-cobalt" data-i18n="b1_pill">Static Equilibrium Verified</span>
-            <h3 data-i18n="b1_title">Every single step of all 1,001 models actually stands in real life.</h3>
-            <p data-i18n="b1_desc">Before shipping, every intermediate step of every model passes our Swift magnetic-physics validator for floor contact, magnet pull strength, anti-tipping torque, and zero overlapping planes.</p>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7 tone-cobalt">
+            <div>
+              <h3 data-i18n="b1_title">Every single step of all 1,001 models actually stands in real life.</h3>
+              <p data-i18n="b1_desc">Before shipping, every intermediate step of every model passes our Swift magnetic-physics validator for floor contact, magnet pull strength, anti-tipping torque, and zero overlapping planes.</p>
+            </div>
           </article>
-          <article class="bento-card span-5">
-            <span class="bento-pill pill-emerald" data-i18n="b2_pill">100% Privacy-First</span>
-            <h3 data-i18n="b2_title">Zero ads. Zero IDFA. Zero accounts.</h3>
-            <p data-i18n="b2_desc">No sign-up walls, no third-party ad networks, and 100% offline play on iPhone and iPad. Safe for families from the very first tap.</p>
+
+          <article class="bento-card span-5 tone-dark">
+            <div>
+              <h3 data-i18n="b2_title">Zero ads. Zero IDFA. Zero accounts.</h3>
+              <p data-i18n="b2_desc">No sign-up walls, no third-party ad networks, and 100% offline play on iPhone and iPad. Safe for families from the very first tap.</p>
+            </div>
           </article>
+
           <article class="bento-card span-4">
-            <span class="bento-pill pill-amber" data-i18n="b3_pill">Smart Swaps</span>
-            <h3 data-i18n="b3_title">Missing a large square?</h3>
-            <p data-i18n="b3_desc">Tilely automatically suggests real-world substitutions (like 4 small squares → 1 large square) so playtime never stalls.</p>
+            <div>
+              <h3 data-i18n="b3_title">Missing a large square?</h3>
+              <p data-i18n="b3_desc">Tilely automatically suggests real-world substitutions (like 4 small squares replacing 1 large square) so playtime never stalls.</p>
+            </div>
           </article>
+
           <article class="bento-card span-4">
-            <span class="bento-pill pill-ruby" data-i18n="b4_pill">Classic &amp; Pastel Palettes</span>
-            <h3 data-i18n="b4_title">Matches your real tiles</h3>
-            <p data-i18n="b4_desc">Switch between vibrant jewel and soft pastel acrylic palettes to mirror the exact sets on your playroom rug.</p>
+            <div>
+              <h3 data-i18n="b4_title">Matches your real tiles</h3>
+              <p data-i18n="b4_desc">Switch between vibrant jewel and soft pastel acrylic palettes to mirror the exact sets on your playroom rug.</p>
+            </div>
+            <div class="palette-preview-tiles" aria-hidden="true">
+              <span class="acrylic-chip" style="background-color:var(--tile-ruby)"></span>
+              <span class="acrylic-chip" style="background-color:var(--tile-amber)"></span>
+              <span class="acrylic-chip" style="background-color:var(--tile-emerald)"></span>
+              <span class="acrylic-chip" style="background-color:var(--tile-cobalt)"></span>
+            </div>
           </article>
-          <article class="bento-card span-4">
-            <span class="bento-pill pill-cobalt" data-i18n="b5_pill">Universal Standard</span>
-            <h3 data-i18n="b5_title">Works with all 7.5 cm sets</h3>
-            <p data-i18n="b5_desc">Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across brands—classic, pastel, car bases, and ball-run tubes.</p>
+
+          <article class="bento-card span-4 tone-warm">
+            <div>
+              <h3 data-i18n="b5_title">Works with all 7.5 cm sets</h3>
+              <p data-i18n="b5_desc">Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across sets, including classic, pastel, car bases, and ball-run tubes.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="pricing-band" id="pricing">
+    <!-- Pricing -->
+    <section class="section section-tinted" id="pricing">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="price_tag">Simple, Fair Family Pricing</span>
           <h2 data-i18n="price_title">Start free. Upgrade only when your family wants all 1,001 builds.</h2>
-          <p data-i18n="price_sub">Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads—no predatory weekly paywalls.</p>
+          <p data-i18n="price_sub">Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads, with no predatory weekly paywalls.</p>
         </div>
+
         <div class="pricing-grid">
           <div class="price-card">
             <div>
@@ -814,15 +1861,15 @@
                 <li data-i18n="p_free_4">Private Build Journal &amp; zero ads</li>
               </ul>
             </div>
-            <a class="btn btn-secondary" href="#download" data-i18n="p_cta_free">Download Free</a>
+            <a class="btn btn-secondary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="p_cta_free">Download Free</a>
           </div>
 
           <div class="price-card featured">
             <div>
-              <span class="price-badge" data-i18n="p_best">7-Day Free Trial · Save 58%</span>
+              <span class="price-badge" data-i18n="p_best">7-Day Free Trial, Save 58%</span>
               <h3 data-i18n="p_ann_name">Tilely Pro Annual</h3>
-              <div class="price-value" data-i18n="p_ann_val">$29.99<span style="font-size:1rem;font-weight:600;color:var(--ink-muted)">/yr</span></div>
-              <div class="price-sub" data-i18n="p_ann_sub">Just $2.50/month · Apple Family Sharing included</div>
+              <div class="price-value" data-i18n="p_ann_val">$29.99/yr</div>
+              <div class="price-sub" data-i18n="p_ann_sub">Just $2.50/month, Apple Family Sharing included</div>
               <ul class="price-list">
                 <li data-i18n="p_pro_1">All 1,001+ physics-verified 3D step-by-step guides</li>
                 <li data-i18n="p_pro_2">Unlimited 1:1 AR tabletop previews</li>
@@ -830,14 +1877,14 @@
                 <li data-i18n="p_pro_4">100% offline + Family Sharing on iPhone &amp; iPad</li>
               </ul>
             </div>
-            <a class="btn btn-primary" href="#download" data-i18n="p_cta_trial">Start 7-Day Free Trial</a>
+            <a class="btn btn-accent" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="p_cta_trial">Start 7-Day Free Trial</a>
           </div>
 
           <div class="price-card">
             <div>
               <h3 data-i18n="p_lt_name">Tilely Pro Lifetime</h3>
               <div class="price-value" data-i18n="p_lt_val">$59.99</div>
-              <div class="price-sub" data-i18n="p_lt_sub">One-time purchase · Never subscribe again</div>
+              <div class="price-sub" data-i18n="p_lt_sub">One-time purchase, never subscribe again</div>
               <ul class="price-list">
                 <li data-i18n="p_lt_1">Everything in Tilely Pro, forever</li>
                 <li data-i18n="p_lt_2">All future 3D playsets included</li>
@@ -845,30 +1892,31 @@
                 <li data-i18n="p_lt_4">Flexible Monthly option also available ($5.99/mo)</li>
               </ul>
             </div>
-            <a class="btn btn-secondary" href="#download" data-i18n="p_cta_lt">Unlock Forever</a>
+            <a class="btn btn-secondary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="p_cta_lt">Own Forever</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="faq">
+    <!-- FAQ -->
+    <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">FAQ</span>
           <h2 data-i18n="faq_title">Questions parents ask most</h2>
         </div>
-        <div class="faq-list">
+
+        <div class="faq-grid">
           <details class="faq-item" open>
             <summary data-i18n="q1">Which magnetic tile sets work with Tilely?</summary>
-            <p data-i18n="a1">Tilely is designed around standard 7.5 cm (3-inch) magnetic building tiles, including classic squares, equilateral/isosceles/right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.</p>
+            <p data-i18n="a1">Tilely is designed around standard 7.5 cm (3-inch) magnetic building tile sets, including classic squares, equilateral, isosceles, and right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q2">Does Tilely work offline without Wi-Fi?</summary>
-            <p data-i18n="a2">Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad—ideal for living rooms, travel, and screen-smart play.</p>
+            <p data-i18n="a2">Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad for living rooms, travel, and screen-smart play.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q3">Can we share Tilely Pro across iPhone and iPad?</summary>
-            <p data-i18n="a3">Yes! Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites seamlessly via iCloud.</p>
+            <p data-i18n="a3">Yes. Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites automatically via iCloud.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q4">Is Tilely safe for young kids? Are there ads?</summary>
@@ -878,13 +1926,14 @@
       </div>
     </section>
 
-    <section style="padding-top:10px;">
+    <!-- Final CTA -->
+    <section class="section" style="padding-top:0;">
       <div class="container">
-        <div class="cta-box">
+        <div class="cta-banner">
           <div>
-            <h2 data-i18n="cta_title">Ready to unlock 1,001 new ideas from the tiles you already own?</h2>
+            <h2 data-i18n="cta_title">Ready to build 1,001 new ideas from the tiles you already own?</h2>
             <p data-i18n="cta_sub">Download Tilely on iPhone or iPad, set up your box in seconds, and build something extraordinary together today.</p>
-            <div class="hero-cta" style="margin-bottom:0">
+            <div class="hero-actions" style="margin-bottom:0;">
               <a class="btn btn-primary" href="https://apps.apple.com" target="_blank" rel="noopener" data-i18n="hero_cta_primary">Download on the App Store</a>
               <a class="btn btn-secondary" href="press.html" data-i18n="hero_cta_secondary">Press &amp; Creator Kit</a>
             </div>
@@ -899,7 +1948,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 Tilely · <span data-i18n="footer_note">Independent 3D magnetic tile building companion for iOS &amp; iPadOS.</span></div>
+      <div>© 2026 Tilely. <span data-i18n="footer_note">Independent 3D magnetic tile building companion for iOS &amp; iPadOS.</span></div>
       <div class="footer-links">
         <a href="press.html" data-i18n="nav_press">Media Kit</a>
         <a id="link-privacy" href="https://cenkgundev.github.io/tilely-privacy/" target="_blank" rel="noopener" data-i18n="f_privacy">Privacy Policy</a>
@@ -916,18 +1965,34 @@
         localeDir: "en-US",
         privacy: "https://cenkgundev.github.io/tilely-privacy/",
         terms: "https://cenkgundev.github.io/tilely-privacy/terms.html",
-        nav_how: "How It Works", nav_screens: "Inside the App", nav_features: "Features", nav_pricing: "Pricing", nav_press: "Media Kit", nav_cta: "Get Tilely",
-        hero_eyebrow: "iPhone & iPad · 100% Offline · Zero Ads",
+        nav_matcher: "Box Matcher", nav_screens: "Inside the App", nav_how: "How It Works", nav_pricing: "Pricing", nav_press: "Media Kit", nav_cta: "Get Tilely",
+        hero_badge: "iPhone and iPad, 100% offline, zero ads",
         hero_title: 'Turn your magnetic tiles into <span class="accent">1,001 3D builds.</span>',
-        hero_lead: "Match the exact pieces sitting in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.",
-        hero_cta_primary: "Download on the App Store", hero_cta_secondary: "Press & Creator Kit",
-        stat_models: "Physics-verified 3D builds", stat_shapes: "Real tile shapes matched", stat_ar: "True-scale tabletop preview",
+        hero_lead: "Match the exact pieces in your playroom box, orbit every step in 120Hz 3D, and preview life-size creations on your table in 1:1 AR.",
+        hero_cta_primary: "Download on the App Store", hero_cta_matcher: "Try Box Matcher", hero_cta_secondary: "Press & Creator Kit",
+        palette_label: "Tile palette", palette_classic: "Classic", palette_pastel: "Pastel",
+        stat_models: "Physics-verified 3D builds", stat_shapes: "Real 7.5 cm shapes matched", stat_ar: "True-scale tabletop preview", stat_offline: "Offline play, zero ads",
         badge_physics: "Physics-verified steps", badge_family: "Apple Family Sharing",
-        how_tag: "How It Works", how_title: "From a pile of tiles to hands-on STEM play in 60 seconds.",
-        how_sub: "No more guessing what fits your box or squinting at flat photos that collapse halfway through.",
-        step1_title: "Tell Tilely what is in your box", step1_desc: "Pick a starter set preset or tap across 24 standard 7.5 cm tile shapes. Smart substitution even knows when 4 small squares can replace 1 large square.",
-        step2_title: "Filter by “Build Now” & orbit in 3D", step2_desc: "Browse only models your family can actually finish today. Rotate 360°, pinch to zoom, and step through every piece with magnetic snap cues.",
-        step3_title: "Preview 1:1 in AR & save memories", step3_desc: "Drop any castle, ball run, or car ramp life-size onto your floor before placing the first tile, then photograph finished builds in your private Build Journal.",
+        matcher_kicker: "Interactive Box Matcher",
+        matcher_title: "See how many builds your playroom box can make right now.",
+        matcher_sub: "Tap a starter preset or adjust the tile counts below. Tilely matches standard 7.5 cm (3-inch) magnetic building tile sets in real time.",
+        preset_starter: "60-Piece Starter", preset_mega: "100-Piece Mega Box", preset_ballrun: "Ball Run Set",
+        tile_squares: "Squares", tile_squares_sub: "Standard 7.5 cm & large squares",
+        tile_triangles: "Triangles", tile_triangles_sub: "Equilateral, isosceles & right",
+        tile_arches: "Arches & Windows", tile_arches_sub: "Gates, fences & castle doors",
+        tile_tubes: "Ball-Run Tubes & Ramps", tile_tubes_sub: "Clear chutes, turns & car ramps",
+        matcher_of: "of 1,001 builds ready now",
+        matcher_summary: (pieces, pct) => `${pieces} total pieces in your box: ${pct}% of the catalog ready to build today.`,
+        matcher_ready: "Build now",
+        matcher_need: (n) => `+${n} more pcs`,
+        matcher_foot: "Smart swaps included: 4 small squares automatically cover 1 large square.",
+        matcher_cta: "Match All 24 Shapes",
+        sample_builds: [
+          { name: "Sunlit Rocket", meta: "28 pcs, Ages 3+", req: { squares: 14, triangles: 14, arches: 0, tubes: 0 } },
+          { name: "Royal Gatehouse", meta: "52 pcs, Ages 4+", req: { squares: 26, triangles: 16, arches: 4, tubes: 0 } },
+          { name: "Spiral Ball Run", meta: "64 pcs, Ages 5+", req: { squares: 28, triangles: 10, arches: 4, tubes: 22 } },
+          { name: "Grand Dino Bridge", meta: "88 pcs, Ages 6+", req: { squares: 44, triangles: 28, arches: 8, tubes: 4 } }
+        ],
         screens_tag: "Inside Tilely", screens_title: "Designed for parents and kids ages 3–8 to build side by side.",
         tab1_t: "Interactive 3D Studio", tab1_d: "Orbit 360° in 120Hz RealityKit with crisp ghost-layer cues.",
         tab2_t: "Real-Time “Build Now” Match", tab2_d: "Instantly see which of 1,001 builds match the tiles you already own.",
@@ -935,43 +2000,64 @@
         tab4_t: "Castles, Ball Runs, Dinos & Ramps", tab4_d: "14 curated categories sorted by age and difficulty.",
         tab5_t: "1:1 Tabletop AR & Parent STEM Prompts", tab5_d: "Check true footprint on your table and spark curiosity about gravity & balance.",
         tab6_t: "Daily Challenge & Private Build Journal", tab6_d: "A fresh idea every day plus an on-device album of your child’s creations.",
+        how_title: "From a pile of tiles to hands-on STEM play in 60 seconds.",
+        how_sub: "No more guessing what fits your box or squinting at flat photos that collapse halfway through.",
+        step1_title: "Tell Tilely what is in your box", step1_desc: "Pick a starter set preset or tap across 24 standard 7.5 cm tile shapes. Smart substitution even knows when 4 small squares can replace 1 large square.",
+        step2_title: "Filter by “Build Now” & orbit in 3D", step2_desc: "Browse only models your family can actually finish today. Rotate 360°, pinch to zoom, and step through every piece with magnetic snap cues.",
+        step3_title: "Preview 1:1 in AR & save memories", step3_desc: "Drop any castle, ball run, or car ramp life-size onto your floor before placing the first tile, then photograph finished builds in your private Build Journal.",
         feat_tag: "Why Families Switch to Tilely", feat_title: "Built with real physics, native Apple craft, and zero dark patterns.",
         b1_pill: "Static Equilibrium Verified", b1_title: "Every single step of all 1,001 models actually stands in real life.", b1_desc: "Before shipping, every intermediate step of every model passes our Swift magnetic-physics validator for floor contact, magnet pull strength, anti-tipping torque, and zero overlapping planes.",
         b2_pill: "100% Privacy-First", b2_title: "Zero ads. Zero IDFA. Zero accounts.", b2_desc: "No sign-up walls, no third-party ad networks, and 100% offline play on iPhone and iPad. Safe for families from the very first tap.",
-        b3_pill: "Smart Swaps", b3_title: "Missing a large square?", b3_desc: "Tilely automatically suggests real-world substitutions (like 4 small squares → 1 large square) so playtime never stalls.",
+        b3_pill: "Smart Swaps", b3_title: "Missing a large square?", b3_desc: "Tilely automatically suggests real-world substitutions (like 4 small squares replacing 1 large square) so playtime never stalls.",
         b4_pill: "Classic & Pastel Palettes", b4_title: "Matches your real tiles", b4_desc: "Switch between vibrant jewel and soft pastel acrylic palettes to mirror the exact sets on your playroom rug.",
-        b5_pill: "Universal Standard", b5_title: "Works with all 7.5 cm sets", b5_desc: "Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across brands—classic, pastel, car bases, and ball-run tubes.",
-        price_tag: "Simple, Fair Family Pricing", price_title: "Start free. Upgrade only when your family wants all 1,001 builds.", price_sub: "Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads—no predatory weekly paywalls.",
+        b5_pill: "Universal Standard", b5_title: "Works with all 7.5 cm sets", b5_desc: "Engineered around standard 7.5 cm (3-inch) magnetic building tile geometry across sets, including classic, pastel, car bases, and ball-run tubes.",
+        price_title: "Start free. Upgrade only when your family wants all 1,001 builds.", price_sub: "Every Pro plan includes Apple Family Sharing across your household’s iPhones and iPads, with no predatory weekly paywalls.",
         p_free_name: "Starter Studio", p_free_val: "Free", p_free_sub: "Try real builds before paying a cent",
         p_free_1: "Curated starter 3D builds unlocked", p_free_2: "Full 24-shape “My Box” matching across all 1,001 builds", p_free_3: "3D preview & piece list on every build", p_free_4: "Private Build Journal & zero ads", p_cta_free: "Download Free",
-        p_best: "7-Day Free Trial · Save 58%", p_ann_name: "Tilely Pro Annual", p_ann_val: "$29.99/yr", p_ann_sub: "Just $2.50/month · Apple Family Sharing included",
+        p_best: "7-Day Free Trial, Save 58%", p_ann_name: "Tilely Pro Annual", p_ann_val: "$29.99/yr", p_ann_sub: "Just $2.50/month, Apple Family Sharing included",
         p_pro_1: "All 1,001+ physics-verified 3D step-by-step guides", p_pro_2: "Unlimited 1:1 AR tabletop previews", p_pro_3: "Smart piece substitution & Daily Build Challenge", p_pro_4: "100% offline + Family Sharing on iPhone & iPad", p_cta_trial: "Start 7-Day Free Trial",
-        p_lt_name: "Tilely Pro Lifetime", p_lt_val: "$59.99", p_lt_sub: "One-time purchase · Never subscribe again",
-        p_lt_1: "Everything in Tilely Pro, forever", p_lt_2: "All future 3D playsets included", p_lt_3: "Apple Family Sharing across all family devices", p_lt_4: "Flexible Monthly option also available ($5.99/mo)", p_cta_lt: "Unlock Forever",
+        p_lt_name: "Tilely Pro Lifetime", p_lt_val: "$59.99", p_lt_sub: "One-time purchase, never subscribe again",
+        p_lt_1: "Everything in Tilely Pro, forever", p_lt_2: "All future 3D playsets included", p_lt_3: "Apple Family Sharing across all family devices", p_lt_4: "Flexible Monthly option also available ($5.99/mo)", p_cta_lt: "Own Forever",
         faq_title: "Questions parents ask most",
-        q1: "Which magnetic tile sets work with Tilely?", a1: "Tilely is designed around standard 7.5 cm (3-inch) magnetic building tiles, including classic squares, equilateral/isosceles/right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.",
-        q2: "Does Tilely work offline without Wi-Fi?", a2: "Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad—ideal for living rooms, travel, and screen-smart play.",
-        q3: "Can we share Tilely Pro across iPhone and iPad?", a3: "Yes! Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites seamlessly via iCloud.",
+        q1: "Which magnetic tile sets work with Tilely?", a1: "Tilely is designed around standard 7.5 cm (3-inch) magnetic building tile sets, including classic squares, equilateral, isosceles, and right triangles, arches, windows, fences, car bases, ramps, and ball-run tubes.",
+        q2: "Does Tilely work offline without Wi-Fi?", a2: "Yes. All 1,001 3D models, your box inventory, and your Build Journal live right on your iPhone or iPad for living rooms, travel, and screen-smart play.",
+        q3: "Can we share Tilely Pro across iPhone and iPad?", a3: "Yes. Every Tilely Pro plan (Monthly, Annual, and Lifetime) supports Apple Family Sharing and syncs favorites automatically via iCloud.",
         q4: "Is Tilely safe for young kids? Are there ads?", a4: "Tilely has zero ads, zero third-party tracking SDKs, zero accounts, and includes a lightweight Parental Gate before purchases and external links.",
-        cta_title: "Ready to unlock 1,001 new ideas from the tiles you already own?", cta_sub: "Download Tilely on iPhone or iPad, set up your box in seconds, and build something extraordinary together today.",
+        cta_title: "Ready to build 1,001 new ideas from the tiles you already own?", cta_sub: "Download Tilely on iPhone or iPad, set up your box in seconds, and build something extraordinary together today.",
         footer_note: "Independent 3D magnetic tile building companion for iOS & iPadOS.", f_privacy: "Privacy Policy", f_terms: "Terms of Use", f_support: "Support"
       },
       tr: {
         localeDir: "tr",
         privacy: "https://cenkgundev.github.io/tilely-privacy/privacy-tr.html",
         terms: "https://cenkgundev.github.io/tilely-privacy/terms-tr.html",
-        nav_how: "Nasıl Çalışır?", nav_screens: "Uygulama İçi", nav_features: "Özellikler", nav_pricing: "Fiyatlandırma", nav_press: "Medya Kiti", nav_cta: "Tilely'yi İndir",
-        hero_eyebrow: "iPhone & iPad · %100 Çevrimdışı · Sıfır Reklam",
+        nav_matcher: "Kutu Eşleştir", nav_screens: "Uygulama İçi", nav_how: "Nasıl Çalışır?", nav_pricing: "Fiyatlandırma", nav_press: "Medya Kiti", nav_cta: "Tilely'yi İndir",
+        hero_badge: "iPhone ve iPad, %100 çevrimdışı, sıfır reklam",
         hero_title: 'Evdeki manyetik blokları <span class="accent">1.001 3D modele</span> dönüştür.',
         hero_lead: "Elindeki parçaları saniyeler içinde eşleştir, her adımı 120Hz 3D döndürerek incele ve başlamadan önce 1:1 AR ile masanda gerçek boyutta gör.",
-        hero_cta_primary: "App Store'dan İndir", hero_cta_secondary: "Basın & İçerik Kiti",
-        stat_models: "Fizik doğrulamalı 3D model", stat_shapes: "Gerçek blok şekli eşleşmesi", stat_ar: "Gerçek boyutlu AR önizleme",
+        hero_cta_primary: "App Store'dan İndir", hero_cta_matcher: "Kutu Eşleştiriciyi Dene", hero_cta_secondary: "Basın & İçerik Kiti",
+        palette_label: "Blok paleti", palette_classic: "Klasik", palette_pastel: "Pastel",
+        stat_models: "Fizik doğrulamalı 3D model", stat_shapes: "Gerçek 7,5 cm blok şekli", stat_ar: "Gerçek boyutlu AR önizleme", stat_offline: "Çevrimdışı, sıfır reklam",
         badge_physics: "Fizik dengesi doğrulandı", badge_family: "Apple Aile Paylaşımı",
-        how_tag: "Nasıl Çalışır?", how_title: "Bir kutu manyetik bloktan 60 saniyede STEM oyununa.",
-        how_sub: "Artık elindeki parçalar yetecek mi diye düşünmek ya da yarıda yıkılan düz fotoğraflara bakmak yok.",
-        step1_title: "Kutundaki parçaları Tilely'ye tanıt", step1_desc: "Hazır başlangıç setini seç veya 24 standart 7,5 cm blok şeklinden adetlerini gir. Akıllı ikame, 4 küçük karenin 1 büyük kare yerine geçebileceğini bilir.",
-        step2_title: "“Hemen Yapabilirsin” ile filtrele, 3D döndür", step2_desc: "Sadece elindeki parçalarla tamamlayabileceğin modelleri gör. 360° döndür, yakınlaştır ve mıknatıs vurgularıyla adım adım ilerle.",
-        step3_title: "1:1 AR ile masanda gör & anıları sakla", step3_desc: "İlk bloğu koymadan önce kaleyi, bilye parkurunu veya rampayı masanda gerçek boyutta gör; bitince Yapım Günlüğünde fotoğrafla.",
+        matcher_kicker: "Canlı Kutu Eşleştirici",
+        matcher_title: "Evdeki kutunla şu an kaç model yapabileceğini gör.",
+        matcher_sub: "Hazır set seç veya aşağıdaki parça sayılarını ayarla. Tilely standart 7,5 cm manyetik yapı bloklarını anında eşleştirir.",
+        preset_starter: "60 Parça Başlangıç", preset_mega: "100 Parça Mega Kutu", preset_ballrun: "Top Yolu Seti",
+        tile_squares: "Kareler", tile_squares_sub: "Standart 7,5 cm ve büyük kareler",
+        tile_triangles: "Üçgenler", tile_triangles_sub: "Eşkenar, ikizkenar ve dik üçgenler",
+        tile_arches: "Kemer & Pencereler", tile_arches_sub: "Kapılar, çitler ve kale kemerleri",
+        tile_tubes: "Top Yolu Boruları & Rampalar", tile_tubes_sub: "Şeffaf borular, dönüşler ve rampalar",
+        matcher_of: "/ 1.001 model hemen hazır",
+        matcher_summary: (pieces, pct) => `Kutunda toplam ${pieces} parça var: kataloğun %${pct} kadarı bugün yapılabilir.`,
+        matcher_ready: "Hemen yap",
+        matcher_need: (n) => `+${n} parça daha`,
+        matcher_foot: "Akıllı ikame dahil: 4 küçük kare otomatik olarak 1 büyük karenin yerini tutar.",
+        matcher_cta: "24 Şeklin Tamamını Eşleştir",
+        sample_builds: [
+          { name: "Güneş Roketi", meta: "28 parça, 3+ yaş", req: { squares: 14, triangles: 14, arches: 0, tubes: 0 } },
+          { name: "Kraliyet Kalesi Kapısı", meta: "52 parça, 4+ yaş", req: { squares: 26, triangles: 16, arches: 4, tubes: 0 } },
+          { name: "Sarmal Bilye Parkuru", meta: "64 parça, 5+ yaş", req: { squares: 28, triangles: 10, arches: 4, tubes: 22 } },
+          { name: "Büyük Dinozor Köprüsü", meta: "88 parça, 6+ yaş", req: { squares: 44, triangles: 28, arches: 8, tubes: 4 } }
+        ],
         screens_tag: "Uygulama İçi", screens_title: "3–8 yaş çocuklar ve ebeveynlerin birlikte üretmesi için tasarlandı.",
         tab1_t: "İnteraktif 3D Stüdyo", tab1_d: "120Hz RealityKit ile 360° döndürme ve net hayalet katman vurguları.",
         tab2_t: "Anlık “Hemen Yapabilirsin” Eşleşmesi", tab2_d: "1.001 modelden hangilerini evdeki parçalarınla yapabileceğini anında gör.",
@@ -979,23 +2065,28 @@
         tab4_t: "Kaleler, Top Yolları, Dinozorlar & Rampalar", tab4_d: "Yaşa ve zorluğa göre ayrılmış 14 özenli kategori.",
         tab5_t: "1:1 Masaüstü AR & Ebeveyn STEM İpuçları", tab5_d: "Masada gerçek alanı gör; denge, geometri ve yerçekimi üzerine sohbet başlat.",
         tab6_t: "Günlük Meydan Okuma & Yapım Günlüğü", tab6_d: "Her gün kutuna uygun yeni bir fikir ve aileye özel cihaz içi fotoğraf arşivi.",
+        how_title: "Bir kutu manyetik bloktan 60 saniyede STEM oyununa.",
+        how_sub: "Artık elindeki parçalar yetecek mi diye düşünmek ya da yarıda yıkılan düz fotoğraflara bakmak yok.",
+        step1_title: "Kutundaki parçaları Tilely'ye tanıt", step1_desc: "Hazır başlangıç setini seç veya 24 standart 7,5 cm blok şeklinden adetlerini gir. Akıllı ikame, 4 küçük karenin 1 büyük kare yerine geçebileceğini bilir.",
+        step2_title: "“Hemen Yapabilirsin” ile filtrele, 3D döndür", step2_desc: "Sadece elindeki parçalarla tamamlayabileceğin modelleri gör. 360° döndür, yakınlaştır ve mıknatıs vurgularıyla adım adım ilerle.",
+        step3_title: "1:1 AR ile masanda gör & anıları sakla", step3_desc: "İlk bloğu koymadan önce kaleyi, bilye parkurunu veya rampayı masanda gerçek boyutta gör; bitince Yapım Günlüğünde fotoğrafla.",
         feat_tag: "Ebeveynler Neden Tilely'yi Seçiyor?", feat_title: "Gerçek fizik doğrulaması, yerli Apple zarafeti ve sıfır karanlık desen.",
         b1_pill: "Statik Denge Doğrulamalı", b1_title: "1.001 modelin her bir ara adımı gerçek hayatta ayakta durur.", b1_desc: "Tüm modellerin her adımı Swift manyetik fizik doğrulayıcısından geçer: zemin teması, mıknatıs çekim gücü, devrilme momenti ve sıfır çakışma.",
         b2_pill: "%100 Gizlilik Odaklı", b2_title: "Sıfır reklam. Sıfır takip. Hesap gerekmez.", b2_desc: "Üyelik zorunluluğu, üçüncü taraf reklam SDK'sı veya takip yok. iPhone ve iPad'de tamamen çevrimdışı ve aileler için güvenli.",
-        b3_pill: "Akıllı Parça İkamesi", b3_title: "Büyük karen mi eksik?", b3_desc: "Tilely otomatik olarak gerçek hayattaki alternatifleri (ör. 4 küçük kare → 1 büyük kare) önerir, oyun hiç yarım kalmaz.",
+        b3_pill: "Akıllı Parça İkamesi", b3_title: "Büyük karen mi eksik?", b3_desc: "Tilely otomatik olarak gerçek hayattaki alternatifleri (4 küçük kare yerine 1 büyük kare gibi) önerir, oyun hiç yarım kalmaz.",
         b4_pill: "Klasik & Pastel Palet", b4_title: "Evdeki bloklarınla aynı renk", b4_desc: "Canlı mücevher ve yumuşak pastel akrilik paletler arasında tek dokunuşla geçiş yap.",
         b5_pill: "Evrensel Standart", b5_title: "Tüm 7,5 cm setlerle uyumlu", b5_desc: "Standart 7,5 cm manyetik blok geometrisine göre tasarlandı; klasik, pastel, araba tabanı ve bilye parkuru setleriyle çalışır.",
-        price_tag: "Şeffaf ve Adil Aile Fiyatlaması", price_title: "Ücretsiz başla. Sadece tüm 1.001 modeli istediğinde Pro'ya geç.", price_sub: "Tüm Pro planlarda Apple Aile Paylaşımı dahildir; haftalık tuzak abonelikler yok.",
+        price_title: "Ücretsiz başla. Sadece tüm 1.001 modeli istediğinde Pro'ya geç.", price_sub: "Tüm Pro planlarda Apple Aile Paylaşımı dahildir; haftalık tuzak abonelikler yok.",
         p_free_name: "Başlangıç Stüdyosu", p_free_val: "Ücretsiz", p_free_sub: "Ödeme yapmadan gerçek modelleri dene",
         p_free_1: "Seçili 3D başlangıç modelleri açık", p_free_2: "1.001 modelin tamamında 24 şekilli “Kutum” eşleşmesi", p_free_3: "Her modelde 3D önizleme ve parça listesi", p_free_4: "Özel Yapım Günlüğü ve sıfır reklam", p_cta_free: "Ücretsiz İndir",
-        p_best: "7 Gün Ücretsiz Deneme · %56 Tasarruf", p_ann_name: "Tilely Pro Yıllık", p_ann_val: "₺799,99/yıl", p_ann_sub: "Aylık sadece ₺66,67 · Apple Aile Paylaşımı dahil",
+        p_best: "7 Gün Ücretsiz Deneme, %56 Tasarruf", p_ann_name: "Tilely Pro Yıllık", p_ann_val: "₺799,99/yıl", p_ann_sub: "Aylık sadece ₺66,67, Apple Aile Paylaşımı dahil",
         p_pro_1: "1.001+ fizik doğrulamalı 3D adım adım rehber", p_pro_2: "Sınırsız 1:1 AR masaüstü önizleme", p_pro_3: "Akıllı parça ikamesi ve Günlük Meydan Okuma", p_pro_4: "%100 çevrimdışı + iPhone ve iPad Aile Paylaşımı", p_cta_trial: "7 Gün Ücretsiz Dene",
-        p_lt_name: "Tilely Pro Ömür Boyu", p_lt_val: "₺1.799,99", p_lt_sub: "Tek seferlik ödeme · Abonelik derdi yok",
+        p_lt_name: "Tilely Pro Ömür Boyu", p_lt_val: "₺1.799,99", p_lt_sub: "Tek seferlik ödeme, abonelik derdi yok",
         p_lt_1: "Tilely Pro'daki her şey, sonsuza kadar", p_lt_2: "Gelecek tüm yeni 3D model paketleri dahil", p_lt_3: "Ailedeki tüm iPhone ve iPad'lerde paylaşım", p_lt_4: "Esnek Aylık seçenek de mevcut (₺149,99/ay)", p_cta_lt: "Ömür Boyu Aç",
         faq_title: "Ebeveynlerin en çok sorduğu sorular",
-        q1: "Tilely hangi manyetik blok setleriyle uyumlu?", a1: "Tilely standart 7,5 cm (3 inç) manyetik yapı bloklarıyla uyumludur: kareler, eşkenar/ikizkenar/dik üçgenler, kemerler, pencereler, çitler, araba tabanları, rampalar ve top yolu boruları.",
+        q1: "Tilely hangi manyetik blok setleriyle uyumlu?", a1: "Tilely standart 7,5 cm (3 inç) manyetik yapı bloklarıyla uyumludur: kareler, eşkenar, ikizkenar ve dik üçgenler, kemerler, pencereler, çitler, araba tabanları, rampalar ve top yolu boruları.",
         q2: "İnternetsiz (çevrimdışı) çalışır mı?", a2: "Evet. Tüm 1.001 3D model, kutu envanterin ve Yapım Günlüğün doğrudan iPhone veya iPad'inde çalışır; ev içi oyunlar ve yolculuklar için idealdir.",
-        q3: "Tilely Pro'yu iPhone ve iPad arasında paylaşabilir miyiz?", a3: "Evet! Aylık, Yıllık ve Ömür Boyu tüm Tilely Pro planları Apple Aile Paylaşımını destekler ve favorilerini iCloud üzerinden eşitler.",
+        q3: "Tilely Pro'yu iPhone ve iPad arasında paylaşabilir miyiz?", a3: "Evet. Aylık, Yıllık ve Ömür Boyu tüm Tilely Pro planları Apple Aile Paylaşımını destekler ve favorilerini iCloud üzerinden eşitler.",
         q4: "Küçük çocuklar için güvenli mi? Reklam var mı?", a4: "Tilely'de sıfır reklam, sıfır üçüncü taraf takip SDK'sı ve sıfır üyelik vardır. Satın alma ve dış bağlantılar ebeveyn kapısıyla korunur.",
         cta_title: "Evdeki manyetik bloklardan 1.001 yeni oyun fikri çıkarmaya hazır mısın?", cta_sub: "Tilely'yi iPhone veya iPad'ine indir, kutunu saniyeler içinde seç ve bugün birlikte yepyeni bir şey inşa et.",
         footer_note: "iOS & iPadOS için bağımsız 3D manyetik blok yapım rehberi.", f_privacy: "Gizlilik Politikası", f_terms: "Kullanım Koşulları", f_support: "Destek"
@@ -1004,18 +2095,34 @@
         localeDir: "de-DE",
         privacy: "https://cenkgundev.github.io/tilely-privacy/",
         terms: "https://cenkgundev.github.io/tilely-privacy/terms.html",
-        nav_how: "So funktioniert's", nav_screens: "Einblicke", nav_features: "Funktionen", nav_pricing: "Preise", nav_press: "Pressekit", nav_cta: "Tilely laden",
-        hero_eyebrow: "iPhone & iPad · 100 % Offline · Keine Werbung",
+        nav_matcher: "Box-Abgleich", nav_screens: "Einblicke", nav_how: "So funktioniert's", nav_pricing: "Preise", nav_press: "Pressekit", nav_cta: "Tilely laden",
+        hero_badge: "iPhone und iPad, 100 % offline, keine Werbung",
         hero_title: 'Mach aus Magnetbausteinen <span class="accent">1.001 3D-Modelle.</span>',
         hero_lead: "Passend zu den Steinen in eurer Kiste: jeden Schritt in 120Hz-3D drehen und Bauwerke in echter 1:1-AR-Größe auf dem Tisch testen.",
-        hero_cta_primary: "Im App Store laden", hero_cta_secondary: "Presse- & Creator-Kit",
-        stat_models: "Physikgeprüfte 3D-Modelle", stat_shapes: "Echte Baustein-Formen", stat_ar: "1:1-AR-Tischvorschau",
+        hero_cta_primary: "Im App Store laden", hero_cta_matcher: "Box-Abgleich testen", hero_cta_secondary: "Presse- & Creator-Kit",
+        palette_label: "Farbpalette", palette_classic: "Klassik", palette_pastel: "Pastell",
+        stat_models: "Physikgeprüfte 3D-Modelle", stat_shapes: "Echte 7,5-cm-Formen", stat_ar: "1:1-AR-Tischvorschau", stat_offline: "Offline, ohne Werbung",
         badge_physics: "Statik-geprüfte Schritte", badge_family: "Apple Familienfreigabe",
-        how_tag: "So funktioniert's", how_title: "In 60 Sekunden von der Steine-Kiste zum echten MINT-Spiel.",
-        how_sub: "Kein Rätselraten mehr, ob die Teile reichen—und keine wackeligen Fotos ohne Anleitung.",
-        step1_title: "Steine-Box in Sekunden erfassen", step1_desc: "Starter-Vorlage wählen oder aus 24 Standard-Formen (7,5 cm) tippen. Intelligenter Teile-Tausch erkennt sogar, wenn 4 kleine Quadrate 1 großes ersetzen.",
-        step2_title: "„Sofort baubar“ filtern & in 3D drehen", step2_desc: "Sieh nur Modelle, die ihr heute wirklich fertigstellen könnt. 360° drehen, zoomen und Ebene für Ebene gemeinsam bauen.",
-        step3_title: "1:1-AR-Vorschau & Bautagebuch", step3_desc: "Projiziere Burgen, Kugelbahnen oder Autorampen vorab in Originalgröße auf den Boden und sammle Fotos im privaten Bautagebuch.",
+        matcher_kicker: "Interaktiver Box-Abgleich",
+        matcher_title: "Sieh sofort, wie viele Modelle eure Steine-Box freischaltet.",
+        matcher_sub: "Wähle ein Starter-Set oder passe die Stückzahlen an. Tilely erkennt alle gängigen 7,5-cm-Magnetbaustein-Sets in Echtzeit.",
+        preset_starter: "60-Teile Starter", preset_mega: "100-Teile Mega-Box", preset_ballrun: "Kugelbahn-Set",
+        tile_squares: "Quadrate", tile_squares_sub: "Standard 7,5 cm & große Quadrate",
+        tile_triangles: "Dreiecke", tile_triangles_sub: "Gleichseitig, gleichschenklig & rechtwinklig",
+        tile_arches: "Bögen & Fenster", tile_arches_sub: "Tore, Zäune & Burgbögen",
+        tile_tubes: "Kugelbahn-Röhren & Rampen", tile_tubes_sub: "Klare Röhren, Kurven & Autorampen",
+        matcher_of: "von 1.001 Modellen sofort baubar",
+        matcher_summary: (pieces, pct) => `${pieces} Steine in eurer Box: ${pct} % des Katalogs heute direkt baubar.`,
+        matcher_ready: "Sofort baubar",
+        matcher_need: (n) => `+${n} Teile mehr`,
+        matcher_foot: "Smarter Tausch inklusive: 4 kleine Quadrate ersetzen automatisch 1 großes Quadrat.",
+        matcher_cta: "Alle 24 Formen abgleichen",
+        sample_builds: [
+          { name: "Sonnen-Rakete", meta: "28 Teile, ab 3 J.", req: { squares: 14, triangles: 14, arches: 0, tubes: 0 } },
+          { name: "Königliches Burgtor", meta: "52 Teile, ab 4 J.", req: { squares: 26, triangles: 16, arches: 4, tubes: 0 } },
+          { name: "Spiral-Kugelbahn", meta: "64 Teile, ab 5 J.", req: { squares: 28, triangles: 10, arches: 4, tubes: 22 } },
+          { name: "Große Dino-Brücke", meta: "88 Teile, ab 6 J.", req: { squares: 44, triangles: 28, arches: 8, tubes: 4 } }
+        ],
         screens_tag: "Einblicke in Tilely", screens_title: "Entwickelt für gemeinsames Bauen von Eltern und Kindern (3–8 Jahre).",
         tab1_t: "Interaktives 3D-Studio", tab1_d: "360°-Drehung in 120Hz RealityKit mit klaren Bauschritt-Hinweisen.",
         tab2_t: "Echtzeit-Filter „Sofort baubar“", tab2_d: "Sofort sehen, welche der 1.001 Modelle zu eurer Box passen.",
@@ -1023,72 +2130,314 @@
         tab4_t: "Burgen, Kugelbahnen, Dinos & Rampen", tab4_d: "14 liebevoll kuratierte Kategorien nach Alter und Schwierigkeit.",
         tab5_t: "1:1-AR-Tischvorschau & MINT-Impulse", tab5_d: "Platzbedarf live prüfen und spielerisch über Statik & Schwerkraft sprechen.",
         tab6_t: "Tages-Challenge & Bautagebuch", tab6_d: "Jeden Tag eine neue Bauidee plus privates Fotoalbum auf dem Gerät.",
+        how_title: "In 60 Sekunden von der Steine-Kiste zum echten MINT-Spiel.",
+        how_sub: "Kein Rätselraten mehr, ob die Teile reichen, und keine wackeligen Fotos ohne Anleitung.",
+        step1_title: "Steine-Box in Sekunden erfassen", step1_desc: "Starter-Vorlage wählen oder aus 24 Standard-Formen (7,5 cm) tippen. Intelligenter Teile-Tausch erkennt sogar, wenn 4 kleine Quadrate 1 großes ersetzen.",
+        step2_title: "„Sofort baubar“ filtern & in 3D drehen", step2_desc: "Sieh nur Modelle, die ihr heute wirklich fertigstellen könnt. 360° drehen, zoomen und Ebene für Ebene gemeinsam bauen.",
+        step3_title: "1:1-AR-Vorschau & Bautagebuch", step3_desc: "Projiziere Burgen, Kugelbahnen oder Autorampen vorab in Originalgröße auf den Boden und sammle Fotos im privaten Bautagebuch.",
         feat_tag: "Warum Familien Tilely lieben", feat_title: "Echte Physikprüfung, native Apple-Qualität und null Werbetricks.",
         b1_pill: "Statik-geprüft", b1_title: "Jeder Schritt aller 1.001 Modelle hält im echten Kinderzimmer.", b1_desc: "Jeder Zwischenschritt durchläuft unseren Swift-Magnetphysik-Validator für Bodenhaftung, Magnetkraft, Kippsicherheit und kollisionsfreie Ebenen.",
-        b2_pill: "100 % Datenschutz", b2_title: "Keine Werbung. Kein Tracking. Kein Konto.", b2_desc: "Kein Login-Zwang, keine Werbe-SDKs und 100 % offline nutzbar auf iPhone und iPad—sicher ab dem ersten Tippen.",
-        b3_pill: "Smarter Teile-Tausch", b3_title: "Ein großes Quadrat fehlt?", b3_desc: "Tilely schlägt automatisch praktische Alternativen vor (z. B. 4 kleine Quadrate → 1 großes), damit der Bauspaß weitergeht.",
-        b4_pill: "Klassik & Pastell", b4_title: "Passend zu euren Farben", b4_desc: "Wechsle zwischen kräftigen Juwelen- und sanften Pastellfarben—genau wie eure echten Magnetbausteine.",
-        b5_pill: "7,5-cm-Standard", b5_title: "Kompatibel mit allen Standard-Sets", b5_desc: "Entwickelt für alle gängigen 7,5-cm-Magnetbausteine und Magnetplatten inklusive Kugelbahn-Röhren und Rampen.",
-        price_tag: "Faire Familienpreise", price_title: "Kostenlos starten. Nur upgraden, wenn ihr alle 1.001 Modelle wollt.", price_sub: "Jeder Pro-Tarif enthält Apple Familienfreigabe für alle iPhones & iPads im Haushalt—keine teuren Wochenabos.",
+        b2_pill: "100 % Datenschutz", b2_title: "Keine Werbung. Kein Tracking. Kein Konto.", b2_desc: "Kein Login-Zwang, keine Werbe-SDKs und 100 % offline nutzbar auf iPhone und iPad, sicher ab dem ersten Tippen.",
+        b3_pill: "Smarter Teile-Tausch", b3_title: "Ein großes Quadrat fehlt?", b3_desc: "Tilely schlägt automatisch praktische Alternativen vor (z. B. 4 kleine Quadrate statt 1 großes), damit der Bauspaß weitergeht.",
+        b4_pill: "Klassik & Pastell", b4_title: "Passend zu euren Farben", b4_desc: "Wechsle zwischen kräftigen Juwelen- und sanften Pastellfarben, genau wie eure echten Magnetbausteine.",
+        b5_pill: "7,5-cm-Standard", b5_title: "Kompatibel mit allen Standard-Sets", b5_desc: "Entwickelt für alle gängigen 7,5-cm-Magnetbaustein-Sets inklusive klassischer Steine, Pastellfarben, Fahrzeugbasen und Kugelbahn-Röhren.",
+        price_title: "Kostenlos starten. Nur upgraden, wenn ihr alle 1.001 Modelle wollt.", price_sub: "Jeder Pro-Tarif enthält Apple Familienfreigabe für alle iPhones & iPads im Haushalt, ohne teure Wochenabos.",
         p_free_name: "Starter-Studio", p_free_val: "Kostenlos", p_free_sub: "Echte 3D-Modelle ohne Risiko testen",
         p_free_1: "Kuratierte Starter-3D-Modelle freigeschaltet", p_free_2: "Voller 24-Formen-Box-Abgleich für alle 1.001 Modelle", p_free_3: "3D-Vorschau & Teileliste für jedes Modell", p_free_4: "Privates Bautagebuch & null Werbung", p_cta_free: "Kostenlos laden",
-        p_best: "7 Tage gratis testen · 58 % sparen", p_ann_name: "Tilely Pro Jährlich", p_ann_val: "29,99 €/Jahr", p_ann_sub: "Nur 2,50 €/Monat · Inkl. Familienfreigabe",
+        p_best: "7 Tage gratis testen, 58 % sparen", p_ann_name: "Tilely Pro Jährlich", p_ann_val: "29,99 €/Jahr", p_ann_sub: "Nur 2,50 €/Monat, inkl. Familienfreigabe",
         p_pro_1: "Alle 1.001+ physikgeprüften 3D-Anleitungen", p_pro_2: "Unbegrenzte 1:1-AR-Tischvorschauen", p_pro_3: "Smarter Teile-Tausch & Tages-Challenge", p_pro_4: "100 % offline + Apple Familienfreigabe", p_cta_trial: "7 Tage kostenlos testen",
-        p_lt_name: "Tilely Pro Lebenslang", p_lt_val: "59,99 €", p_lt_sub: "Einmalzahlung · Nie wieder ein Abo",
+        p_lt_name: "Tilely Pro Lebenslang", p_lt_val: "59,99 €", p_lt_sub: "Einmalzahlung, nie wieder ein Abo",
         p_lt_1: "Alles aus Tilely Pro, für immer", p_lt_2: "Alle zukünftigen 3D-Modellpakete inklusive", p_lt_3: "Apple Familienfreigabe auf allen Familiengeräten", p_lt_4: "Flexibles Monatsabo ebenfalls verfügbar (5,99 €/Mo.)", p_cta_lt: "Dauerhaft freischalten",
         faq_title: "Häufige Fragen von Eltern",
-        q1: "Mit welchen Magnetbausteinen funktioniert Tilely?", a1: "Tilely ist auf alle gängigen 7,5-cm-Magnetbausteine abgestimmt—inklusive Quadraten, Dreiecken, Bögen, Fenstern, Fahrzeugbasen, Rampen und Kugelbahn-Röhren.",
+        q1: "Mit welchen Magnetbausteinen funktioniert Tilely?", a1: "Tilely ist auf alle gängigen 7,5-cm-Magnetbaustein-Sets abgestimmt, inklusive Quadraten, Dreiecken, Bögen, Fenstern, Fahrzeugbasen, Rampen und Kugelbahn-Röhren.",
         q2: "Funktioniert Tilely auch offline ohne WLAN?", a2: "Ja. Alle 1.001 3D-Modelle, eure Steine-Box und das Bautagebuch funktionieren komplett offline auf iPhone und iPad.",
-        q3: "Können wir Tilely Pro auf iPhone und iPad teilen?", a3: "Ja! Alle Pro-Tarife (Monatlich, Jährlich und Lebenslang) unterstützen Apple Familienfreigabe und iCloud-Favoritensync.",
+        q3: "Können wir Tilely Pro auf iPhone und iPad teilen?", a3: "Ja. Alle Pro-Tarife (Monatlich, Jährlich und Lebenslang) unterstützen Apple Familienfreigabe und iCloud-Favoritensync.",
         q4: "Ist Tilely sicher für Kinder? Gibt es Werbung?", a4: "Tilely enthält null Werbung, null Tracking-SDKs, keinen Kontozwang und schützt Käufe sowie externe Links mit einer Kindersicherung.",
         cta_title: "Bereit für 1.001 neue Bauideen aus eurer Magnetbaustein-Kiste?", cta_sub: "Lade Tilely auf iPhone oder iPad, wähle eure Steine-Box in Sekunden und baut heute etwas Besonderes zusammen.",
         footer_note: "Unabhängige 3D-Bauanleitungs-App für Magnetbausteine auf iOS & iPadOS.", f_privacy: "Datenschutz", f_terms: "Nutzungsbedingungen", f_support: "Support"
       }
     };
 
-    let currentLang = "en";
-    let currentShot = "01_studio_3d.jpg";
+    const SHOTS = [
+      "01_studio_3d.jpg",
+      "02_discover_match.jpg",
+      "03_inventory_box.jpg",
+      "04_castle_studio.jpg",
+      "05_parent_stem_ar.jpg",
+      "06_train_family.jpg"
+    ];
 
+    const PRESETS = {
+      starter: { squares: 28, triangles: 26, arches: 4, tubes: 2 },
+      mega: { squares: 48, triangles: 36, arches: 10, tubes: 6 },
+      ballrun: { squares: 36, triangles: 16, arches: 8, tubes: 32 }
+    };
+
+    const boxState = { ...PRESETS.starter };
+    let currentLang = "en";
+    let currentShotIndex = 0;
+    let activeLayer = "a";
+    let displayedMatches = 418;
+    let countRaf = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function computeMatches(s) {
+      const base = Math.min(480, Math.round(s.squares * 7.8 + s.triangles * 5.6));
+      const archBonus = Math.min(210, Math.round(s.arches * 14.5));
+      const tubeBonus = Math.min(260, Math.round(s.tubes * 8.4));
+      const synergy = (s.squares >= 20 && s.triangles >= 14) ? 51 : 0;
+      const totalPieces = s.squares + s.triangles + s.arches + s.tubes;
+      if (totalPieces === 0) return 0;
+      return Math.max(12, Math.min(1001, base + archBonus + tubeBonus + synergy));
+    }
+
+    function animateCounter(target) {
+      const el = document.getElementById("match-count");
+      if (prefersReducedMotion) {
+        displayedMatches = target;
+        el.textContent = target.toLocaleString();
+        return;
+      }
+      if (countRaf) cancelAnimationFrame(countRaf);
+      const start = displayedMatches;
+      const diff = target - start;
+      const duration = 340;
+      const t0 = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        displayedMatches = Math.round(start + diff * eased);
+        el.textContent = displayedMatches.toLocaleString();
+        if (p < 1) {
+          countRaf = requestAnimationFrame(tick);
+        } else {
+          displayedMatches = target;
+          el.textContent = target.toLocaleString();
+        }
+      }
+      countRaf = requestAnimationFrame(tick);
+    }
+
+    function renderMatcher() {
+      const dict = I18N[currentLang];
+      const matches = computeMatches(boxState);
+      const totalPieces = boxState.squares + boxState.triangles + boxState.arches + boxState.tubes;
+      const pct = Math.max(0, Math.min(100, Math.round((matches / 1001) * 100)));
+
+      animateCounter(matches);
+      document.getElementById("match-summary").textContent = dict.matcher_summary(totalPieces, pct);
+      document.getElementById("match-meter").style.transform = `scaleX(${Math.max(0.03, matches / 1001)})`;
+
+      const container = document.getElementById("sample-builds");
+      container.innerHTML = "";
+      dict.sample_builds.forEach(build => {
+        const missing =
+          Math.max(0, build.req.squares - boxState.squares) +
+          Math.max(0, build.req.triangles - boxState.triangles) +
+          Math.max(0, build.req.arches - boxState.arches) +
+          Math.max(0, build.req.tubes - boxState.tubes);
+        const isReady = missing === 0;
+        const card = document.createElement("div");
+        card.className = `sample-build ${isReady ? "ready" : "almost"}`;
+        card.innerHTML = `
+          <div class="sample-build-top">
+            <h3>${build.name}</h3>
+            <span class="sample-status">${isReady ? dict.matcher_ready : dict.matcher_need(missing)}</span>
+          </div>
+          <div class="sample-meta">${build.meta}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function syncInputsFromState() {
+      Object.keys(boxState).forEach(key => {
+        const range = document.getElementById(`range-${key}`);
+        const val = document.getElementById(`val-${key}`);
+        if (range) range.value = boxState[key];
+        if (val) val.textContent = boxState[key];
+      });
+      renderMatcher();
+    }
+
+    function clearActivePresets() {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const preset = PRESETS[btn.dataset.preset];
+        if (!preset) return;
+        clearActivePresets();
+        btn.classList.add("active");
+        Object.assign(boxState, preset);
+        syncInputsFromState();
+      });
+    });
+
+    document.querySelectorAll(".tile-control").forEach(ctrl => {
+      const key = ctrl.dataset.tile;
+      const range = ctrl.querySelector(".tile-range");
+      const max = Number(range.max);
+      const min = Number(range.min);
+
+      range.addEventListener("input", () => {
+        clearActivePresets();
+        boxState[key] = Number(range.value);
+        document.getElementById(`val-${key}`).textContent = boxState[key];
+        renderMatcher();
+      });
+
+      ctrl.querySelectorAll(".step-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearActivePresets();
+          const delta = Number(btn.dataset.step);
+          boxState[key] = Math.max(min, Math.min(max, boxState[key] + delta));
+          syncInputsFromState();
+        });
+      });
+    });
+
+    /* Classic vs Pastel Palette Toggle */
+    function applyPalette(palette) {
+      const safe = palette === "pastel" ? "pastel" : "classic";
+      document.documentElement.setAttribute("data-palette", safe);
+      localStorage.setItem("tilely_palette", safe);
+      document.querySelectorAll("[data-palette-choice]").forEach(btn => {
+        const isActive = btn.dataset.paletteChoice === safe;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    document.querySelectorAll("[data-palette-choice]").forEach(btn => {
+      btn.addEventListener("click", () => applyPalette(btn.dataset.paletteChoice));
+    });
+
+    /* Cinematic Crossfade Showcase */
+    function showShot(index, instant) {
+      const safeIdx = (index + SHOTS.length) % SHOTS.length;
+      currentShotIndex = safeIdx;
+      const src = `assets/screenshots/${I18N[currentLang].localeDir}/${SHOTS[safeIdx]}`;
+
+      const layerA = document.getElementById("gallery-shot-a");
+      const layerB = document.getElementById("gallery-shot-b");
+
+      if (instant || prefersReducedMotion) {
+        layerA.src = src;
+        layerA.classList.remove("is-hidden");
+        layerB.classList.add("is-hidden");
+        activeLayer = "a";
+      } else {
+        const incoming = activeLayer === "a" ? layerB : layerA;
+        const outgoing = activeLayer === "a" ? layerA : layerB;
+        incoming.src = src;
+        incoming.classList.remove("is-hidden");
+        outgoing.classList.add("is-hidden");
+        activeLayer = activeLayer === "a" ? "b" : "a";
+      }
+
+      document.querySelectorAll(".showcase-tab").forEach((tab, i) => {
+        const active = i === safeIdx;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      document.querySelectorAll(".pill-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === safeIdx);
+      });
+    }
+
+    document.querySelectorAll(".showcase-tab, .pill-dot").forEach(el => {
+      el.addEventListener("click", () => showShot(Number(el.dataset.index), false));
+    });
+
+    document.getElementById("shot-prev").addEventListener("click", () => showShot(currentShotIndex - 1, false));
+    document.getElementById("shot-next").addEventListener("click", () => showShot(currentShotIndex + 1, false));
+
+    document.getElementById("gallery-tabs").addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        showShot(currentShotIndex + 1, false);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        showShot(currentShotIndex - 1, false);
+      }
+    });
+
+    /* Touch swipe on showcase pedestal */
+    let touchStartX = 0;
+    const pedestal = document.getElementById("showcase-pedestal");
+    pedestal.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    pedestal.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        showShot(currentShotIndex + (dx < 0 ? 1 : -1), false);
+      }
+    }, { passive: true });
+
+    /* Subtle 3D tilt on iPhone frames */
+    if (!prefersReducedMotion) {
+      document.querySelectorAll("[data-tilt-stage]").forEach(wrap => {
+        const frame = wrap.querySelector(".phone-frame");
+        wrap.addEventListener("pointermove", e => {
+          if (e.pointerType !== "mouse") return;
+          const rect = wrap.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          frame.style.setProperty("--ry", `${(px * 9).toFixed(2)}deg`);
+          frame.style.setProperty("--rx", `${(-py * 7).toFixed(2)}deg`);
+        });
+        wrap.addEventListener("pointerleave", () => {
+          frame.style.setProperty("--ry", "0deg");
+          frame.style.setProperty("--rx", "0deg");
+        });
+      });
+    }
+
+    /* Full EN / TR / DE Localization */
     function applyLang(lang) {
       if (!I18N[lang]) lang = "en";
       currentLang = lang;
       localStorage.setItem("tilely_lang", lang);
       document.documentElement.lang = lang;
       const dict = I18N[lang];
+
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+        if (typeof dict[key] === "string") el.textContent = dict[key];
       });
+
       document.querySelectorAll("[data-i18n-html]").forEach(el => {
         const key = el.getAttribute("data-i18n-html");
-        if (dict[key]) el.innerHTML = dict[key];
+        if (typeof dict[key] === "string") el.innerHTML = dict[key];
       });
+
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
+
       document.getElementById("hero-shot").src = `assets/screenshots/${dict.localeDir}/01_studio_3d.jpg`;
-      document.getElementById("gallery-shot").src = `assets/screenshots/${dict.localeDir}/${currentShot}`;
+      showShot(currentShotIndex, true);
       document.getElementById("link-privacy").href = dict.privacy;
       document.getElementById("link-terms").href = dict.terms;
+      renderMatcher();
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
 
-    document.querySelectorAll(".gallery-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".gallery-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentShot = tab.dataset.shot;
-        document.getElementById("gallery-shot").src = `assets/screenshots/${I18N[currentLang].localeDir}/${currentShot}`;
-      });
-    });
+    const savedPalette = localStorage.getItem("tilely_palette");
+    if (savedPalette) applyPalette(savedPalette);
 
     const urlLang = new URLSearchParams(location.search).get("lang");
-    const saved = localStorage.getItem("tilely_lang");
-    const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
-    applyLang(urlLang || saved || (I18N[browser] ? browser : "en"));
+    const savedLang = localStorage.getItem("tilely_lang");
+    const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    applyLang(urlLang || savedLang || (I18N[browserLang] ? browserLang : "en"));
   </script>
 </body>
 </html>
