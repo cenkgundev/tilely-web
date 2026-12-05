@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cenkgundev.github.io/tilely-web/sitemap.xml
