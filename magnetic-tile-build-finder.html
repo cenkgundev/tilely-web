@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Magnetic Tile Build Finder (Filter by Piece Count & Age) — Tilely</title>
+  <meta name="description" content="Pick how many magnetic tiles you have on your floor (32, 60, 100, or 200+ pieces), filter by age and theme, and instantly see wobble-free 3D build ideas you can finish right now." />
+  <link rel="canonical" href="https://cenkgundev.github.io/tilely-web/magnetic-tile-build-finder.html" />
+  <meta property="og:title" content="Free Magnetic Tile Build Finder — Filter by Piece Count & Age" />
+  <meta property="og:description" content="Have 60, 100, or 200 magnetic tiles? Instantly match your box size to verified builds for ages 3–8 — plus unlock 1,001 360° 3D guides in Tilely." />
+  <meta property="og:image" content="https://cenkgundev.github.io/tilely-web/assets/brand/header_1920x1080.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tilely Magnetic Tile Build Finder",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free interactive tool to match your magnetic tile box size (32, 60, 100, or 200+ pieces) to verified, collapse-free builds for ages 3 to 8."
+  }
+  </script>
+  <style>
+    :root {
+      --cream: #FFF9EE;
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #151B2E;
+      --muted: #55607A;
+      --cobalt: #256BE0;
+      --ruby: #E63956;
+      --sun: #FFB81C;
+      --emerald: #16A36D;
+      --tangerine: #FF6B2B;
+      --violet: #7C4DFF;
+      --border: rgba(21, 27, 46, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 0 28px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800; font-size: 22px; letter-spacing: -0.03em;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--cobalt); color: #fff; text-decoration: none; border: none; cursor: pointer;
+      font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(37, 107, 224, 0.24);
+      transition: transform 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sun { background: var(--sun); color: var(--ink); box-shadow: 0 10px 24px rgba(255, 184, 28, 0.28); }
+    .hero {
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 32px;
+      padding: 34px 28px; box-shadow: 0 20px 50px rgba(21, 27, 46, 0.06);
+    }
+    .pill {
+      display: inline-block; background: #FFF0C7; color: var(--ink); font-weight: 800;
+      font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; transform: rotate(-1deg);
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+      font-size: clamp(32px, 5vw, 48px); line-height: 1.06; letter-spacing: -0.03em;
+      margin: 14px 0 12px;
+    }
+    .lead { font-size: 17.5px; color: var(--muted); max-width: 700px; margin: 0 0 24px; }
+    .controls {
+      background: var(--paper); border: 1.5px solid var(--border); border-radius: 24px;
+      padding: 22px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .ctrl-label { font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .piece-readout {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 28px;
+      color: var(--cobalt); letter-spacing: -0.02em;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--cobalt); height: 8px; cursor: pointer;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1.5px solid var(--border); background: var(--white); color: var(--ink);
+      font-weight: 700; font-size: 13.5px; padding: 9px 15px; border-radius: 999px; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .summary-bar {
+      margin: 24px 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .summary-bar strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 22px; }
+    .app-match-pill {
+      background: #E8F8F0; color: #0F7A50; font-weight: 800; font-size: 13.5px;
+      padding: 8px 14px; border-radius: 999px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 24px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 10px 24px rgba(21, 27, 46, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; color: #fff; }
+    .meta { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .card h2 {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20px;
+      letter-spacing: -0.02em; margin: 2px 0 0;
+    }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tip {
+      margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    .cta-box {
+      margin-top: 38px; background: var(--cobalt); color: #fff; border-radius: 32px;
+      padding: 34px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .cta-box h2 {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 30px;
+      margin: 0 0 8px; letter-spacing: -0.02em;
+    }
+    .cta-box p { margin: 0; color: rgba(255, 255, 255, 0.9); max-width: 560px; }
+    .links-row {
+      margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .links-row a {
+      background: var(--white); border: 1.5px solid var(--border); color: var(--ink);
+      text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 10px 14px; border-radius: 14px;
+    }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./assets/brand/tilely_icon_1024.png" alt="Tilely icon" />
+        <span>Tilely</span>
+      </a>
+      <a class="btn" href="https://apps.apple.com/app/id6837578696?pt=tilely_web&ct=build_finder_top&mt=8">Download Free on iOS</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Free Interactive Tool · Ages 3–8</span>
+      <h1>Magnetic Tile Build Finder</h1>
+      <p class="lead">Slide to match the magnetic tiles already on your living room floor. Filter by age and theme to see wobble-free builds you can finish right now — zero collapses on step 4.</p>
+
+      <div class="controls">
+        <div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">1. How many magnetic tiles do you own?</span>
+            <span class="piece-readout" id="pieceReadout">60 tiles</span>
+          </div>
+          <input type="range" id="pieceSlider" min="20" max="200" step="2" value="60" aria-label="Number of magnetic tiles" />
+          <div class="chip-group" style="margin-top:10px;">
+            <button class="chip" data-preset="32">32-Piece Mini Box</button>
+            <button class="chip active" data-preset="60">60-Piece Starter Box</button>
+            <button class="chip" data-preset="100">100-Piece Family Box</button>
+            <button class="chip" data-preset="200">200+ Mega Box</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div>
+            <div class="ctrl-label" style="margin-bottom:8px;">2. Theme</div>
+            <div class="chip-group" id="themeChips">
+              <button class="chip active" data-theme="all">All Themes</button>
+              <button class="chip" data-theme="castles">Castles & Towers</button>
+              <button class="chip" data-theme="vehicles">Ramps & Vehicles</button>
+              <button class="chip" data-theme="animals">Animals & Dinos</button>
+              <button class="chip" data-theme="space">Rockets & Space</button>
+            </div>
+          </div>
+          <div>
+            <div class="ctrl-label" style="margin-bottom:8px;">3. Kid Age</div>
+            <div class="chip-group" id="ageChips">
+              <button class="chip active" data-age="all">All Ages</button>
+              <button class="chip" data-age="3-5">Ages 3–5</button>
+              <button class="chip" data-age="5-8">Ages 5–8</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="summary-bar">
+      <strong id="resultCount">Showing 10 starter builds for 60 tiles</strong>
+      <span class="app-match-pill" id="appMatchEstimate">In Tilely App: ~420 full 3D builds match 60 tiles</span>
+    </div>
+
+    <div class="grid" id="buildGrid"></div>
+
+    <section class="cta-box">
+      <div>
+        <h2>Want exact 24-shape matching + 360° 3D steps?</h2>
+        <p>Tap the exact squares, triangles, windows, and arches in your box inside Tilely. Orbit every layer in 3D, use Smart Piece Swaps (4 small squares → 1 large square), and preview 1:1 size on your table in AR. Zero ads, 100% offline.</p>
+      </div>
+      <a class="btn btn-sun" href="https://apps.apple.com/app/id6837578696?pt=tilely_web&ct=build_finder_cta&mt=8">Try Tilely Free on iPhone & iPad</a>
+    </section>
+
+    <div class="links-row">
+      <a href="./60-magnetic-tile-ideas.html">60-Piece Starter Guide →</a>
+      <a href="./magnetic-tile-castle-ideas.html">Castle Ideas (30–120 pcs) →</a>
+      <a href="./magnetic-tile-ball-run-ideas.html">Ball Run & Ramp Ideas →</a>
+      <a href="./magnetic-tile-ideas-for-toddlers.html">Toddler Ideas (Ages 3–5) →</a>
+      <a href="./60-piece-weekend-play-cards.html">Free Printable Play Cards (PDF) →</a>
+    </div>
+
+    <footer>
+      <span>© 2026 Tilely — Independent iOS & iPadOS 3D Magnetic Tile Companion. Zero ads, zero tracking.</span>
+      <span><a href="./index.html">Home</a> · <a href="./60-parca-manyetik-blok-modelleri.html">Türkçe Rehber</a> · <a href="./press.html">Press Kit</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const BUILDS = [
+      { title: "Mini Color Garage", pieces: 18, age: "3-5", theme: "vehicles", color: "#FF6B2B", desc: "A 2-bay toy car shelter with a flat roof that toddlers can build in 3 minutes without tipping.", tip: "Stability tip: Lock the back wall first so the side bays stay square." },
+      { title: "Pocket Rainbow Bridge", pieces: 20, age: "3-5", theme: "vehicles", color: "#256BE0", desc: "A gentle drive-over arch for small toy cars using standard squares and two right triangles.", tip: "Stability tip: Lay two flat floor squares underneath to anchor the ramp." },
+      { title: "Sunlit Rocket Launchpad", pieces: 24, age: "3-5", theme: "space", color: "#E63956", desc: "A chunky 4-fin rocket with a wide square base and equilateral triangle nose cone.", tip: "Stability tip: Build on a hard table or flat floor mat for crisp snaps." },
+      { title: "Twin Toy Car Speed Ramp", pieces: 28, age: "3-5", theme: "vehicles", color: "#FF6B2B", desc: "Side-by-side race lanes so two toy cars can race down at the exact same moment.", tip: "Stability tip: Prop the high edge on one hardcover picture book." },
+      { title: "Pocket Dino Pen", pieces: 32, age: "3-5", theme: "animals", color: "#16A36D", desc: "A fenced paddock with a swinging triangle gate for plastic dinosaurs or farm figures.", tip: "Stability tip: Alternate square walls with corner triangles to prevent bowing." },
+      { title: "Sunlit Window Lighthouse", pieces: 36, age: "3-5", theme: "castles", color: "#256BE0", desc: "A tall translucent beacon that throws bright color prisms across the floor beside a sunny window.", tip: "Stability tip: Close every floor into a 4-sided box before stacking upward." },
+      { title: "Cozy Animal Vet Clinic", pieces: 40, age: "3-5", theme: "animals", color: "#16A36D", desc: "Two open-top exam rooms plus a pitched roof reception area for small animal toys.", tip: "Stability tip: Leave the roof open over the back room for easy little-hand access." },
+      { title: "Twin-Tower Story Castle", pieces: 42, age: "5-8", theme: "castles", color: "#7C4DFF", desc: "Two pointed spire towers connected by a center drawbridge — our #1 starter-box crowd pleaser.", tip: "Stability tip: Reinforce the center bridge with flat floor squares." },
+      { title: "Two-Story Toy Car Garage", pieces: 46, age: "5-8", theme: "vehicles", color: "#FF6B2B", desc: "Upper deck parking with a gentle side ramp and ground-floor tunnel.", tip: "Stability tip: Add two interior support pillars under the second floor." },
+      { title: "Stepped Pyramid Temple", pieces: 50, age: "5-8", theme: "castles", color: "#FFB81C", desc: "A tiered ziggurat that narrows cleanly toward a glowing window-tile crown.", tip: "Stability tip: Build the full 4x4 floor grid first so tiers never slide." },
+      { title: "Mini Zig-Zag Ball Run", pieces: 58, age: "5-8", theme: "vehicles", color: "#E63956", desc: "A compact 3-turn marble/pom-pom chute that stays rigid without special tube pieces.", tip: "Stability tip: Close each tower into a 4-wall column before adding sloped ramps." },
+      { title: "Tall Giraffe Sculpture", pieces: 64, age: "5-8", theme: "animals", color: "#16A36D", desc: "A standing 3D giraffe with a square torso, tall triangular neck, and little ear peaks.", tip: "Stability tip: Use a double-square foot base so the tall neck stays balanced." },
+      { title: "Orbital Space Station", pieces: 76, age: "5-8", theme: "space", color: "#256BE0", desc: "Central docking hub with two flat solar-panel wings and an observation dome.", tip: "Stability tip: Balance left and right wings simultaneously while building." },
+      { title: "Royal Courtyard Fortress", pieces: 88, age: "5-8", theme: "castles", color: "#7C4DFF", desc: "Four corner watchtowers, a wide front archway, and an open inner courtyard for figures.", tip: "Stability tip: Build the four corner towers first, then snap the curtain walls between them." },
+      { title: "Double-Decker Fire Station", pieces: 96, age: "5-8", theme: "vehicles", color: "#E63956", desc: "Wide vehicle bays downstairs, lookout balcony upstairs, and a tall corner bell tower.", tip: "Stability tip: Use triangle trusses inside the wide bay ceiling." },
+      { title: "Giant Brontosaurus", pieces: 112, age: "5-8", theme: "animals", color: "#16A36D", desc: "Long-neck 3D dinosaur with a sturdy 6-square body and counterbalanced tail.", tip: "Stability tip: Attach the tail before extending the long neck forward." },
+      { title: "Grand Spiral Marble Tower", pieces: 136, age: "5-8", theme: "vehicles", color: "#FF6B2B", desc: "A 4-level gravity drop track with catch-trays on every corner.", tip: "Stability tip: Build on hardwood or tile; carpets flex under 120+ piece towers." },
+      { title: "Galaxy Launch Complex", pieces: 164, age: "5-8", theme: "space", color: "#256BE0", desc: "Full mission control room, gantry tower, and a detachable 3-stage rocket.", tip: "Stability tip: Keep the rocket independent from the gantry so kids can 'blast off' cleanly." },
+      { title: "Mega 5-Spire Fantasy Palace", pieces: 192, age: "5-8", theme: "castles", color: "#7C4DFF", desc: "A showstopping centerpiece palace with central keep, twin bridges, and 5 stained-glass spires.", tip: "Stability tip: Check table size first with Tilely's 1:1 Tabletop AR preview!" }
+    ];
+
+    let maxPieces = 60;
+    let activeTheme = "all";
+    let activeAge = "all";
+
+    const slider = document.getElementById("pieceSlider");
+    const readout = document.getElementById("pieceReadout");
+    const grid = document.getElementById("buildGrid");
+    const resultCount = document.getElementById("resultCount");
+    const appEstimate = document.getElementById("appMatchEstimate");
+
+    function estimateAppBuilds(p) {
+      if (p <= 32) return 145;
+      if (p <= 60) return 420;
+      if (p <= 100) return 760;
+      if (p <= 150) return 930;
+      return 1001;
+    }
+
+    function render() {
+      readout.textContent = maxPieces >= 200 ? "200+ tiles" : `${maxPieces} tiles`;
+      const filtered = BUILDS.filter(b =>
+        b.pieces <= maxPieces &&
+        (activeTheme === "all" || b.theme === activeTheme) &&
+        (activeAge === "all" || b.age === activeAge)
+      );
+      resultCount.textContent = `Showing ${filtered.length} verified starter builds for ${maxPieces >= 200 ? "200+" : maxPieces} tiles`;
+      appEstimate.textContent = `In Tilely App: ~${estimateAppBuilds(maxPieces).toLocaleString()} full 3D builds match`;
+
+      grid.innerHTML = filtered.map(b => `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge" style="background:${b.color}">${b.pieces} tiles</span>
+            <span class="meta">Ages ${b.age}</span>
+          </div>
+          <h2>${b.title}</h2>
+          <p>${b.desc}</p>
+          <div class="tip">${b.tip}</div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);font-weight:600;">No builds match that exact filter — try raising the piece slider or selecting "All Themes".</p>`;
+    }
+
+    slider.addEventListener("input", e => {
+      maxPieces = Number(e.target.value);
+      document.querySelectorAll("[data-preset]").forEach(btn => btn.classList.toggle("active", Number(btn.dataset.preset) === maxPieces));
+      render();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        maxPieces = Number(btn.dataset.preset);
+        slider.value = maxPieces;
+        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    document.querySelectorAll("#themeChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTheme = btn.dataset.theme;
+        document.querySelectorAll("#themeChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    document.querySelectorAll("#ageChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAge = btn.dataset.age;
+        document.querySelectorAll("#ageChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
